@@ -8,17 +8,15 @@
 <body>
     <h1>Login</h1>
     <form action="/login" method="POST">
-        <label for=""username"> Username: </label>
-        <input type="text" name=""username" id="username" required>
+        <label for="username"> Username: </label>
+        <input type="text" name="username" id="username" required>
         <br>
         <label for="password"> Password: </label>
         <input type="password" name="password" id="password" required>
         <br>
-        <input type="button" value="Sign in" id="submit" onclick="window.location.href='/dashboard.html'" onclick="submitForm()" >
-        <br>
-        <input type="button" value="Forgot Password?" id="forgot" onclick="window.location.href='/forgot.html'">
-        <br>
-        <input type="button" value="Not Signed up yet? Sign up here" id="register" onclick="window.location.href='/signup.html'">
+        <p><a href="forgot.html">Forgot password?</a></p>
+        <p>Not signed up yet? <a href="signup.html">Sign up here</a></p>
+        <button type="submit">Sign in</button>
     </form>
 </body>
 </html>

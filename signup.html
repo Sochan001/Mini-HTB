@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+    <title>Mini-HTB | Register</title>
 </head>
 <body>
     <h1>Register new Account</h1>
-    <form action="/signup.html" method="POST">
+    <form action="/signup" method="POST">
         <label for="username"> Username: </label>
         <input type="text" name="username" id="username" required>
         <br>
@@ -15,14 +15,13 @@
         <input type="email" name="email" id="email" required>
         <br>
         <label for="password"> Password: </label>
-        <input type="password" name="password" id="password" required>
+        <input type="password" name="password" id="password" required minlength="8">
         <br>
-        <label for="password"> Confirm Password: </label>
+        <label for="confirm_password"> Confirm Password: </label>
         <input type="password" name="confirm_password" id="confirm_password" required>
+        <p><a href="login.html">Already have an account? Login here</a></p>
         <br>
-        <input type="button" value="Sign Up" id="submit" onclick="window.location.href='/dashboard.html'" onclick="submitForm()">
-        <br>
-        <input type="button" value="Already have an account? Login here" id="login" onclick="window.location.href='/login.html'">
+        <button type="submit">Sign Up</button>
     </form>
 </body>
 </html>
