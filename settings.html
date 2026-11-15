@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-HTB | Settings</title>
+</head>
+<body>
+    <header>
+        <nav class="settings-nav">
+            <ul class="settings-navigation">
+                <li><a href="#user-settings">User Settings</a></li>
+                <li><a href="#security-settings" class="active">Security Settings</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="user-settings">
+            <h3>Basic Information</h3>
+                
+                <form action="user-settings" method="POST" enctype="multipart/form-data">
+                    <label for="profile-picture">Profile Picture: </label>
+                    <input type="file" name="profile-picture" id="profile-picture" accept=".png,.jpg,.jpeg,image/png,image/jpeg" >
+                    <button type="button" aria-label="Remove avatar">🗑️</button>     
+                    <br>
+                    <label for="notes">Summary:</label><br>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Write a brief summary of yourself..."></textarea>
+                    <br>
+                    <label for="new-username">Username: </label>
+                    <input type="text" name="new-username" id="new-username" required>
+                    <br>
+                    <label for="new-name"> Full name</label>
+                    <input type="text" name="new-name" id="new-name" required>
+                    <br>
+                    <label for="new-email"> Email: </label>
+                    <input type="email" name="new-email" id="new-email" required>
+                    <br>
+                    <button type="submit">Save</button>
+                </form>
+        </section>
+        <section id="security-settings">
+            <h3>Security Settings</h3>
+            <form action="/change-password" method="POST">
+                <label for="current_password">Current password:</label>
+                <input type="password" name="current_password" id="current_password" required>
+                <br>
+                <label for="new_password">New password:</label>
+                <input type="password" name="new_password" id="new_password" required minlength="8">
+                <br>
+                <label for="confirm_new_password">Confirm new password:</label>
+                <input type="password" name="confirm_new_password" id="confirm_new_password" required>
+                <br>
+                <button type="submit">Change Password</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
