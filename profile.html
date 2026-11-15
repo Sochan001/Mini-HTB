@@ -8,7 +8,7 @@
 <body>
     <header>
         <img src="images/" alt="Profile Picture" class="profile-picture">
-            <h1>{name}</h1> <h2>{username}</h2>
+            <h1>{{name}}</h1> <p>{{username}}</p>
 
         <nav class="profile-nav">
             <ul class="profile-navigation">
@@ -19,10 +19,10 @@
         </nav>
     </header>
     <main>
-        <About>
-            <h4>Summary</h4>
-            <p>{summary}</p>
-        </About>    
+        <section id="about">
+            <h2>Summary</h2>
+            <p>{{summary}}</p>
+        </section>    
     </main>
 </body>
 </html>
