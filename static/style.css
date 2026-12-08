@@ -111,3 +111,19 @@ code {color:var(--ink)}
   .filter label,.filter button {flex:1 1 100%}
 }
 .rows {overflow:hidden}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 1;
+  transform: translateY(-120%);
+  padding: .6rem 1rem;
+  border-radius: 4px;
+  background: var(--green);
+  color: var(--bg);
+}
+.skip-link:focus {
+  top: .5rem;
+  transform: translateY(0);
+}

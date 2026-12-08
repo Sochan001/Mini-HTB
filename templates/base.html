@@ -35,16 +35,17 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{{ url_for('home') }}">{{ icon('logo') }}Mini-HTB</a>
 {% if user %}
-<nav>{% for endpoint, label in [('dashboard','Dashboard'),('catalog','Paths'),('challenges','Challenges')] %}
+<nav aria-label="Main navigation">{% for endpoint, label in [('dashboard','Dashboard'),('catalog','Paths'),('challenges','Challenges')] %}
 <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint,request.endpoint) in [('catalog','path'),('challenges','challenge')] %}aria-current="page"{% endif %}>{{ label }}</a>
 {% endfor %}</nav>
 <a class="account" href="{{ url_for('profile') }}"><span class="avatar">{{ user.name[0]|upper }}</span>{{ user.name|truncate(16) }}</a>
 {% endif %}
 </div></header>
-<main class="wrap">
+<main id="main-content" class="wrap" tabindex="-1">
 {% for msg in get_flashed_messages() %}<p class="notice" role="status">{{ msg }}</p>{% endfor %}
 {% block content %}{% endblock %}
 </main>
