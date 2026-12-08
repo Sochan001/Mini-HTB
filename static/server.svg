@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240" fill="none">
+<defs>
+  <pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse">
+    <path d="M0 0L36 20M0 20L36 0" stroke="#36544b" stroke-width=".6"/>
+  </pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient>
+  <mask id="mask"><rect width="350" height="240" fill="url(#fade)"/></mask>
+  <g id="unit" stroke-linejoin="round">
+    <path d="M0 0L72-38 144 0 72 38Z" fill="#294a3c" stroke="#95da62"/>
+    <path d="M0 0V25L72 63V38Z" fill="#1a322e" stroke="#83c656"/>
+    <path d="M72 38V63L144 25V0Z" fill="#102825" stroke="#83c656"/>
+    <path d="M9 12l5 2.7m4 2.1 5 2.7m4 2.1 5 2.7" stroke="#b1f764" stroke-width="3"/>
+    <path d="M82 45l52-28m-52 34 52-28" stroke="#518456" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="350" height="240" fill="url(#grid)" mask="url(#mask)"/>
+<path d="M28 110l68 37 26-14m-36 80 52-28v-16m106-43 36-20 23 12 47-25m-102 75 52 29 50-28M101 36l55 31" stroke="#6baf59"/>
+<g fill="#b0ed75"><circle cx="96" cy="147" r="3"/><circle cx="86" cy="213" r="3"/><circle cx="300" cy="197" r="3"/><circle cx="303" cy="118" r="3"/><circle cx="101" cy="36" r="3"/></g>
+<path d="M103 157l89-47 89 47-89 48Z" fill="#132823" stroke="#568653"/>
+<use href="#unit" x="120" y="127"/><use href="#unit" x="120" y="97"/><use href="#unit" x="120" y="67"/>
+<path d="M170 62l9 12 22-1m-7 8 20-10" stroke="#b6f677" stroke-width="3.5"/>
+</svg>
