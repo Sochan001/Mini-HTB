@@ -1,0 +1,51 @@
+{% macro icon(name) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name == 'logo' %}<path d="M12 2 22 7.5v10L12 23 2 17.5v-10Z M2 7.5 12 13l10-5.5 M12 13v10 M7 5l10 5.5"/>
+{% elif name == 'globe' %}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+{% elif name == 'shield' %}<path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5Z M8 12l3 3 5-6"/>
+{% elif name == 'network' %}<path d="M9 3h6v6H9zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4M6 16v-3h12v3"/>
+{% elif name == 'flag' %}<path d="M5 21V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/>
+{% elif name == 'check' %}<path d="m4 12 5 5L20 6"/>
+{% else %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+{% endif %}</svg>
+{%- endmacro %}
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro rows(keys) %}
+<div class="panel rows">
+{% for k in keys %}{% set item = labs[k] %}
+<a class="row" href="{{ url_for('challenge', key=k) }}">
+<span class="symbol {{ item[0] }}">{{ icon(paths[item[0]][2]) }}</span>
+<span class="grow">{{ item[1] }}<small>{{ paths[item[0]][0] }}</small></span>
+<span class="level {{ item[2] }}">{{ item[2] }}</span><span class="score">{{ item[3] }} pts</span>
+{% if k in solved %}<span class="done" aria-label="Solved">{{ icon('check') }}</span>{% else %}{{ icon('arrow') }}{% endif %}
+</a>{% else %}<p class="pad">No challenges found. <a href="{{ url_for('challenges') }}">Clear filters</a></p>{% endfor %}
+</div>
+{% endmacro %}
+{% macro progress(p) %}
+{% set total = groups[p]|length %}{% set count = total - pending[p]|length %}
+<a class="progress" href="{{ url_for('path',key=p) }}"><div class="between">{{ paths[p][0] }}<span>{{ count }}/{{ total }}</span></div>
+<progress value="{{ count }}" max="{{ total }}" aria-label="{{ paths[p][0] }}"></progress></a>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} · Mini-HTB</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="{{ url_for('home') }}">{{ icon('logo') }}Mini-HTB</a>
+{% if user %}
+<nav>{% for endpoint, label in [('dashboard','Dashboard'),('catalog','Paths'),('challenges','Challenges')] %}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint,request.endpoint) in [('catalog','path'),('challenges','challenge')] %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}</nav>
+<a class="account" href="{{ url_for('profile') }}"><span class="avatar">{{ user.name[0]|upper }}</span>{{ user.name|truncate(16) }}</a>
+{% endif %}
+</div></header>
+<main class="wrap">
+{% for msg in get_flashed_messages() %}<p class="notice" role="status">{{ msg }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body></html>
