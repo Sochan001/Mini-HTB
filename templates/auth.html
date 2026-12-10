@@ -1,29 +1,45 @@
 {% extends 'base.html' %}
-{% block title %}{{ {'login':'Welcome back', 'signup':'Create your account', 'forgot':'Reset password'}[page] }}{% endblock %}
+{% set heading = {'login':'Welcome back', 'signup':'Create your account', 'forgot':'Reset password'}[page] %}
+{% block title %}{{ heading }}{% endblock %}
 {% block main_class %}auth-layout {{ page }}{% endblock %}
 {% block messages %}{% endblock %}
 {% block content %}
-{% if page == 'login' %}
+{% if page != 'forgot' %}
 <aside class="intro"><div>
 {{ brand() }}
 <h2>Learn ethical hacking,<br>your way.</h2>
 <p>Choose a learning path and follow it from your first lesson to hands-on practice.</p>
 <ul><li>A path based on your interests</li><li>Practice with HTTP, DNS and event logs</li><li>Challenges, scores and progress in one place</li></ul>
 </div></aside>
+{% endif %}
 <div class="auth-side">
+{% if page == 'forgot' %}{{ brand() }}{% endif %}
 <section class="panel pad auth-card">
-<h1>Welcome back</h1>
+<h1>{{ heading }}</h1>
 {% for msg in get_flashed_messages() %}<p class="notice" role="status">{{ msg }}</p>{% endfor %}
-<p>Sign in to continue your learning path.</p>
-<form method="post" action="{{ url_for('auth', page='login') }}">
+{% if page == 'forgot' %}
+<p>Email recovery is unavailable in this local preview. Temporary accounts reset when the preview restarts.</p>
+<a class="btn" href="{{ url_for('auth', page='login') }}">Back to sign in</a>
+{% else %}
+<p>{{ 'Sign in to continue your learning path.' if page == 'login' else 'Join to explore a path that fits your goals.' }}</p>
+<form method="post" action="{{ url_for('auth', page=page) }}">
 {{ token() }}
 <label>Username<input name="username" placeholder="Your username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+"></label>
-<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<label>Password<input type="password" name="password" autocomplete="{{ 'current-password' if page == 'login' else 'new-password' }}" {% if page == 'signup' %}minlength="12" placeholder="At least 12 characters"{% endif %} required></label>
+{% if page == 'signup' %}
+<label>Confirm password<input type="password" name="confirm_password" autocomplete="new-password" minlength="12" required></label>
+<small>Use 3–24 letters, digits or underscores for your username and at least 12 characters for your password. Temporary accounts reset when the preview restarts.</small>
+{% else %}
 <a class="forgot-link" href="{{ url_for('auth', page='forgot') }}">Forgot password?</a>
-<button type="submit">Sign in</button>
-</form>
-<p class="center">New here? <a href="{{ url_for('auth', page='signup') }}">Create an account</a></p>
-<details><summary>Demo login</summary><p>Username <code>demo</code><br>Password <code>practice-only</code></p></details>
-</section></div>
 {% endif %}
+<button type="submit">{{ 'Sign in' if page == 'login' else 'Sign up' }}</button>
+</form>
+{% if page == 'login' %}
+<p class="center">New here? <a href="{{ url_for('auth',page='signup') }}">Create an account</a></p>
+<details><summary>Demo login</summary><p>Username <code>demo</code><br>Password <code>practice-only</code></p></details>
+{% else %}
+<p class="center">Already have an account? <a href="{{ url_for('auth',page='login') }}">Sign in</a></p>
+{% endif %}
+{% endif %}
+</section></div>
 {% endblock %}
