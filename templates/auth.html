@@ -25,10 +25,10 @@
 <form method="post" action="{{ url_for('auth', page=page) }}">
 {{ token() }}
 <label>Username<input name="username" placeholder="Your username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+"></label>
-<label>Password<input type="password" name="password" autocomplete="{{ 'current-password' if page == 'login' else 'new-password' }}" {% if page == 'signup' %}minlength="12" placeholder="At least 12 characters"{% endif %} required></label>
+<label>Password<input type="password" name="password" autocomplete="{{ 'current-password' if page == 'login' else 'new-password' }}" {% if page == 'signup' %}minlength="8" placeholder="At least 8 characters"{% endif %} required></label>
 {% if page == 'signup' %}
-<label>Confirm password<input type="password" name="confirm_password" autocomplete="new-password" minlength="12" required></label>
-<small>Use 3–24 letters, digits or underscores for your username and at least 12 characters for your password. Temporary accounts reset when the preview restarts.</small>
+<label>Confirm password<input type="password" name="confirm_password" autocomplete="new-password" minlength="8" required></label>
+<small>Use 3–24 letters, digits or underscores for your username and at least 8 characters for your password. Temporary accounts reset when the preview restarts.</small>
 {% else %}
 <a class="forgot-link" href="{{ url_for('auth', page='forgot') }}">Forgot password?</a>
 {% endif %}
