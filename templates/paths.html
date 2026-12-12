@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Learning paths{% endblock %}
+
+{% block content %}
+<h1>Learning paths</h1>
+<form class="filter" method="get" action="{{ url_for('catalog') }}">
+  <label>What interests you most?
+    <select name="interest" required>
+      <option value="" disabled {% if pick not in paths %}selected{% endif %}>Choose an interest</option>
+      {% for key, interest in [('web', 'Testing web applications'), ('soc', 'Investigating incidents'), ('net', 'Understanding network traffic')] %}
+        <option value="{{ key }}" {% if pick == key %}selected{% endif %}>{{ interest }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Recommend a path</button>
+</form>
+
+{% if pick in paths %}
+  <section class="callout_between">
+    <div>
+      <h2>Recommended path: {{ paths[pick][0] }}</h2>
+      <p>{{ paths[pick][1] }}</p>
+    </div>
+    <a class="btn" href="{{ url_for('path', key=pick) }}">Explore {{ paths[pick][0] }}</a>
+  </section>
+{% endif %}
+
+<h2 class="heading">All paths</h2>
+<div class="cards">
+  {% for key, path in paths.items() %}
+    <section class="panel pad path-card {{ key }}">
+      <h3><span class="symbol">{{ icon(path[2]) }}</span>{{ path[0] }}</h3>
+      <p>{{ path[1] }}</p>
+      <small>{{ groups[key]|length }} challenges · {{ 'Enrolled' if key in user.enrolled else 'Not enrolled' }}</small>
+      <a class="secondary" href="{{ url_for('path', key=key) }}">View {{ path[0] }}</a>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}
