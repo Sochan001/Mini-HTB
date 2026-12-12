@@ -26,9 +26,13 @@
 {%- endmacro %}
 {% macro completion(k) -%}
 {% set total = groups[k]|length %}
+{% if total %}
 {% set count = total - pending[k]|length %}
 <div class="between meta"><span>{{ (100 * count / total)|round|int }}% complete</span><span>{{ count }} of {{ total }} solved</span></div>
 <progress value="{{ count }}" max="{{ total }}" aria-label="{{ paths[k][0] }} progress"></progress>
+{% else %}
+<p>No challenges yet.</p>
+{% endif %}
 {%- endmacro %}
 <!doctype html>
 <html lang="en">

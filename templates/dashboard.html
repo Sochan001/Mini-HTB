@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Welcome, {{ user.name }}</h1>
+<div class="cards stats heading">
+  <div class="panel pad"><small>Total points</small><strong>{{ points }}</strong></div>
+  <div class="panel pad"><small>Enrolled paths</small><strong>{{ user.enrolled|length }}</strong></div>
+</div>
+
+<section class="callout_between">
+  <h2>Courses</h2>
+  <p>Courses coming soon</p>
+</section>
+
+<section class="callout_between">
+  <h2>Challenges</h2>
+  <p>Challenges coming soon</p>
+</section>
+{% endblock %}
