@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ paths[key][0] }}{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('catalog') }}">← All learning paths</a></p>
+<section class="panel pad {{ key }}">
+  <div class="between">
+    <h1>{{ paths[key][0] }}</h1>
+    <form method="post" action="{{ url_for('path', key=key) }}">
+      {{ token() }}
+      {% if key in user.enrolled %}
+        <button type="submit" class="secondary">Leave path</button>
+      {% else %}
+        <button type="submit">Enroll in path</button>
+      {% endif %}
+    </form>
+  </div>
+  <p>{{ paths[key][1] }}</p>
+  {{ completion(key) }}
+</section>
+
+<section class="callout_between">
+  <h2>Courses</h2>
+  <p>Courses coming soon</p>
+</section>
+
+{% if groups[key] %}
+  <h2 class="heading">Practice challenges</h2>
+  {{ rows(groups[key]) }}
+{% endif %}
+{% endblock %}
