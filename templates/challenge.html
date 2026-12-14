@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ lab[1] }}{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('path', key=lab[0]) }}">← {{ paths[lab[0]][0] }}</a></p>
+<article class="panel pad narrow">
+  <h1>{{ lab[1] }}</h1>
+  <p class="meta">{{ lab[2] }} · {{ lab[3] }} points{% if key in solved %} · Solved{% endif %}</p>
+  <p>{{ lab[4] }}</p>
+
+  <h2>Sample</h2>
+  <pre>{{ lab[5] }}</pre>
+
+  <h2>Question</h2>
+  <p>{{ lab[6] }}</p>
+</article>
+{% endblock %}
