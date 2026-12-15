@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% from 'courses/catalog.html' import courses, course_links %}
+
 {% block content %}
 <h1>Welcome, {{ user.name }}</h1>
 <div class="cards stats heading">
@@ -7,13 +9,20 @@
   <div class="panel pad"><small>Enrolled paths</small><strong>{{ user.enrolled|length }}</strong></div>
 </div>
 
-<section class="callout_between">
-  <h2>Courses</h2>
-  <p>Courses coming soon</p>
+<section>
+  <h2 class="heading">Courses</h2>
+  <div class="cards">
+    {% for path_key in courses %}
+      <section class="panel pad">
+        <h3>{{ paths[path_key][0] }}</h3>
+        {{ course_links(path_key) }}
+      </section>
+    {% endfor %}
+  </div>
 </section>
 
 <section class="callout_between">
   <h2>Challenges</h2>
-  <p>Challenges coming soon</p>
+  <a class="btn" href="{{ url_for('challenges') }}">Browse challenges</a>
 </section>
 {% endblock %}
