@@ -1,0 +1,326 @@
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#lesson-1">Lesson 1: How networks work (IP addresses, ports, TCP and UDP)</a></li>
+  <li><a href="#lesson-2">Lesson 2: Common network attacks and defences</a></li>
+  <li><a href="#lesson-3">Lesson 3: Scanning your own lab with Nmap</a></li>
+  <li><a href="#quiz">Course quiz</a></li>
+</ol>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>This course covers how networks work, how they get attacked, and how to check your own network for weak spots. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+</section>
+
+<section id="lesson-1">
+<h2>Lesson 1: How networks work (IP addresses, ports, TCP and UDP)</h2>
+<p>A network is a group of devices that exchange data. Your phone, your laptop, your router and the websites you visit all take part in networks. Data travels in small chunks called packets, and each packet carries the address of its sender and its destination.</p>
+<figure class="course-figure" id="c1-l1">
+<h3>Lesson 1: How data travels, and the TCP handshake</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 272" role="img" aria-label="A laptop, a router, the internet and a web server in a row, with a TCP handshake of SYN, SYN-ACK and ACK between a client and a server below.">
+<rect class="box" x="16" y="20" width="124" height="60" rx="8"/><text class="t c" x="78" y="46">Laptop</text><text class="s c" x="78" y="64">192.168.1.10</text>
+<rect class="box" x="188" y="20" width="124" height="60" rx="8"/><text class="t c" x="250" y="46">Router</text><text class="s c" x="250" y="64">NAT, public IP</text>
+<rect class="box" x="360" y="20" width="124" height="60" rx="8"/><text class="t c" x="422" y="46">Internet</text><text class="s c" x="422" y="64">many routers</text>
+<rect class="box" x="532" y="20" width="124" height="60" rx="8"/><text class="t c" x="594" y="46">Web server</text><text class="s c" x="594" y="64">203.0.113.5:443</text>
+<line class="arr" x1="144" y1="50" x2="184" y2="50" marker-end="url(#ah)"/>
+<line class="arr" x1="316" y1="50" x2="356" y2="50" marker-end="url(#ah)"/>
+<line class="arr" x1="488" y1="50" x2="528" y2="50" marker-end="url(#ah)"/>
+<text class="t" x="16" y="122">TCP handshake</text>
+<text class="s c" x="190" y="148">Client</text><text class="s c" x="490" y="148">Server</text>
+<line class="life" x1="190" y1="156" x2="190" y2="252"/><line class="life" x1="490" y1="156" x2="490" y2="252"/>
+<line class="arr arrA" x1="194" y1="178" x2="486" y2="178" marker-end="url(#ahA)"/><text class="s c" x="340" y="171">SYN</text>
+<line class="arr arrA" x1="486" y1="210" x2="194" y2="210" marker-end="url(#ahA)"/><text class="s c" x="340" y="203">SYN-ACK</text>
+<line class="arr arrA" x1="194" y1="242" x2="486" y2="242" marker-end="url(#ahA)"/><text class="s c" x="340" y="235">ACK</text>
+<text class="s c" x="340" y="268">Connection established, data can flow</text>
+</svg></div>
+<figcaption>Private addresses sit behind the router. TCP opens a connection with three messages before any data moves.</figcaption>
+</figure>
+<h3>IP addresses</h3>
+<p>An IP address identifies a device on a network. An IPv4 address looks like <code>192.168.1.10</code>: four numbers from 0 to 255. Addresses that start with <code>192.168</code>, <code>10</code>, or <code>172.16</code> to <code>172.31</code> are private. They only work inside your home or office network.</p>
+<p>Your router has one public address from your internet provider and shares it with every device inside. It does this with NAT (network address translation), which keeps track of which inside device asked for what. One more address to know: <code>127.0.0.1</code>, also called localhost, always means "this computer".</p>
+<p>People rarely type IP addresses. You type a name such as <code>example.com</code>, and a service called DNS looks up the matching IP address for you.</p>
+<h3>Ports</h3>
+<p>If the IP address is a building, the port is the door to one room in it. A port is a number from 0 to 65535 that tells the computer which program should receive the data.</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>SSH (remote login)</td>
+</tr>
+<tr>
+<td>53</td>
+<td>DNS (turns names into IP addresses)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>HTTP (web, unencrypted)</td>
+</tr>
+<tr>
+<td>443</td>
+<td>HTTPS (web, encrypted)</td>
+</tr>
+<tr>
+<td>3306</td>
+<td>MySQL (database)</td>
+</tr>
+</tbody>
+</table>
+<p>A program that waits for connections is "listening". Its port is called "open". These numbers are conventions, not laws. A web server can run on port 8000 or 5000, and your Flask app does exactly that during development.</p>
+<h3>TCP and UDP</h3>
+<p>TCP checks that data arrives complete and in order. Before sending anything, both sides do a three-step handshake: SYN, SYN-ACK, ACK. Websites, email and file transfers use TCP.</p>
+<p>UDP skips the checks and the handshake. It is faster but packets can get lost. DNS lookups, video calls and online games usually use UDP, because a late packet is often worse than a missing one.</p>
+<h3>Real-world example</h3>
+<p>You open a website on your phone at home. Your phone, with a private address like <code>192.168.1.23</code>, sends the request to your router. The router replaces the private address with its public one, remembers who asked, and forwards the request. When the reply comes back, the router uses its notes to deliver it to your phone and not to another device in the house.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Mixing up the router's public address with a device's private address. Outsiders only see the public one.</li>
+<li>Thinking a port number proves what runs behind it. Any program can listen on any port.</li>
+<li>Leaving services running that nobody uses. Each one is an extra open port.</li>
+</ul>
+<h3>Why this matters for security</h3>
+<p>Every open port is a possible way in. Attackers start by looking for open ports, so defenders keep that list as short as possible.</p>
+<h3>Try it yourself</h3>
+<p>Do this on your own computer.</p>
+<ol>
+<li>Find your private IP address. Windows: <code>ipconfig</code>. Linux: <code>ip a</code>.</li>
+<li>Test your connection with <code>ping 8.8.8.8</code>.</li>
+<li>List the ports your computer is listening on. Windows: <code>netstat -an | findstr LISTENING</code>. Linux: <code>ss -tuln</code>.</li>
+<li>Start a tiny web server with <code>python -m http.server 8000</code>. Run the listing command again and find port 8000. Stop the server with Ctrl+C and check again.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>An IP address identifies a device. A port identifies a program on that device.</li>
+<li>Private addresses work inside your network only. NAT connects them to the internet.</li>
+<li>TCP is reliable and uses a handshake. UDP is fast and has no guarantees.</li>
+<li>Fewer open ports means fewer ways in.</li>
+</ul>
+</section>
+
+<section id="lesson-2">
+<h2>Lesson 2: Common network attacks and defences</h2>
+<p>Network attacks go after one of three things: reading data (confidentiality), changing it (integrity), or making a service unavailable (availability).</p>
+<figure class="course-figure" id="c1-l2">
+<h3>Lesson 2: A man-in-the-middle attack and the HTTPS defence</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 296" role="img" aria-label="Three rows. Normal: Alice talks directly to the bank. Man in the middle: the attacker sits between Alice and the bank. With HTTPS: the attacker sees only encrypted data and cannot show a valid certificate.">
+<text class="s" x="16" y="22">Normal</text>
+<rect class="box" x="16" y="34" width="110" height="48" rx="8"/><text class="t c" x="71" y="63">Alice</text>
+<rect class="box" x="554" y="34" width="110" height="48" rx="8"/><text class="tt c" x="609" y="63">Bank website</text>
+<line class="arr" x1="130" y1="58" x2="550" y2="58" marker-end="url(#ah)"/><text class="s c" x="340" y="50">page and login data</text>
+<text class="s" x="16" y="112">Man in the middle</text>
+<rect class="box" x="16" y="124" width="110" height="52" rx="8"/><text class="t c" x="71" y="155">Alice</text>
+<rect class="box-bad" x="285" y="124" width="110" height="52" rx="8"/><text class="t c" x="340" y="146">Attacker</text><text class="s c" x="340" y="164">reads and edits</text>
+<rect class="box" x="554" y="124" width="110" height="52" rx="8"/><text class="tt c" x="609" y="155">Bank website</text>
+<line class="arr" x1="130" y1="150" x2="281" y2="150" marker-end="url(#ah)"/>
+<line class="arr" x1="399" y1="150" x2="550" y2="150" marker-end="url(#ah)"/>
+<text class="s" x="16" y="204">With HTTPS</text>
+<rect class="box-acc" x="16" y="216" width="648" height="64" rx="8"/>
+<text class="t c" x="340" y="242">The attacker sees only encrypted data and cannot show a valid certificate</text>
+<text class="s c" x="340" y="264">for the bank, so the browser warns Alice.</text>
+</svg></div>
+<figcaption>A MITM attack only works quietly if traffic is unencrypted or the user ignores a certificate warning.</figcaption>
+</figure>
+<h3>Sniffing</h3>
+<p>Packet sniffing means capturing traffic as it passes by. On an unencrypted network, such as open public Wi-Fi or plain HTTP, anyone on the same network can read what you send, including passwords. Tools such as Wireshark make this easy, and they are legitimate tools: network engineers use them daily to find faults. The same capability is what makes unencrypted traffic risky.</p>
+<p>Defence: use HTTPS, and use a VPN on public Wi-Fi.</p>
+<h3>Man-in-the-middle (MITM)</h3>
+<p>In a MITM attack, someone sits between you and the site you are talking to. They can read or change the messages. On a local network, one common method is ARP spoofing, where the attacker lies about which device owns an IP address, so traffic flows through the attacker first.</p>
+<p>Defences:</p>
+<ul>
+<li>HTTPS with a valid certificate. If the certificate is wrong, your browser shows a warning.</li>
+<li>Never click through a certificate warning on a login page.</li>
+<li>Use a VPN on networks you do not trust.</li>
+</ul>
+<h3>Denial of service (DoS and DDoS)</h3>
+<p>A DoS attack floods a service with traffic or requests until real users cannot get through. A DDoS attack does the same from many machines at once, often computers that were infected without their owners knowing.</p>
+<p>Defences: rate limiting, filtering at the firewall, DDoS protection services, and enough spare capacity.</p>
+<h3>Firewalls, IDS and IPS</h3>
+<p>A firewall allows or blocks traffic using rules based on IP address, port and protocol. Good practice is "default deny": block everything, then allow only what is needed.</p>
+<p>An IDS (intrusion detection system) watches traffic and raises alerts. An IPS (intrusion prevention system) sits in the path of the traffic and can block what it detects. An IPS can also block harmless traffic by mistake, so it needs careful tuning.</p>
+<h3>Real-world example</h3>
+<p>You are at a cafe and join its free Wi-Fi. Anyone else on that network can capture the traffic of any site that is not using HTTPS. A VPN wraps all your traffic in an encrypted tunnel to a server you trust, so the people around you see only scrambled data.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Clicking "continue anyway" on a certificate warning because you are in a hurry.</li>
+<li>Believing the padlock means the site is honest. It only means the connection is encrypted. A fake site can have a padlock too.</li>
+<li>Running a firewall with "allow all" rules and a few exceptions, instead of the other way round.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Check that your firewall is on. Windows: open "Windows Defender Firewall". Linux: <code>sudo ufw status</code>.</li>
+<li>Open any HTTPS site, click the padlock, and look at the certificate details. Find who issued it and when it expires.</li>
+<li>Visit <code>http://neverssl.com</code>, a site that is deliberately plain HTTP, and see how your browser marks it as not secure.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Sniffing steals data in transit. HTTPS and VPNs protect it.</li>
+<li>MITM attacks depend on you ignoring warnings.</li>
+<li>DoS attacks target availability.</li>
+<li>A firewall with default deny is the base of network defence. An IDS only alerts. An IPS can block.</li>
+</ul>
+</section>
+
+<section id="lesson-3">
+<h2>Lesson 3: Scanning your own lab with Nmap</h2>
+<p>Nmap is a free tool that finds devices on a network, the ports they have open, and the services behind those ports. Defenders use it to check their own exposure. Attackers use it as their first step.</p>
+<figure class="course-figure" id="c1-l3">
+<h3>Lesson 3: Reading an Nmap result</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 240" role="img" aria-label="A table of three open ports: 22 ssh, 80 http and 3306 mysql, each with advice. The mysql row is highlighted because it should be restricted to localhost.">
+<text class="s" x="32" y="36">Port</text><text class="s" x="130" y="36">State</text><text class="s" x="230" y="36">Service</text><text class="s" x="340" y="36">What to do</text>
+<rect class="box" x="16" y="46" width="648" height="38" rx="8"/><text class="m" x="32" y="70">22/tcp</text><text class="m" x="130" y="70">open</text><text class="m" x="230" y="70">ssh</text><text class="t" x="340" y="70">Keep only if needed. Use key login.</text>
+<rect class="box" x="16" y="90" width="648" height="38" rx="8"/><text class="m" x="32" y="114">80/tcp</text><text class="m" x="130" y="114">open</text><text class="m" x="230" y="114">http</text><text class="t" x="340" y="114">Needed for the website.</text>
+<rect class="box-bad" x="16" y="134" width="648" height="38" rx="8"/><text class="m" x="32" y="158">3306/tcp</text><text class="m" x="130" y="158">open</text><text class="m" x="230" y="158">mysql</text><text class="t" x="340" y="158">Restrict to localhost or block it.</text>
+<text class="s c" x="340" y="206">Everything open is something an attacker can see first.</text>
+<text class="s c" x="340" y="226">Close what you do not need and restrict what you keep.</text>
+</svg></div>
+<figcaption>A scan is a to-do list. The highlighted row is the one to fix first.</figcaption>
+</figure>
+<h3>Rule number one</h3>
+<p>Only scan systems you own or have written permission to test. Scanning other people's networks without permission can be illegal, and it can get your connection blocked. For this lesson, use your own computer (<code>127.0.0.1</code>) or a virtual machine on your own laptop.</p>
+<h3>Basic commands</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nmap 127.0.0.1</code></td>
+<td>Scans the 1000 most common ports on your own machine</td>
+</tr>
+<tr>
+<td><code>nmap -p 1-65535 127.0.0.1</code></td>
+<td>Scans all ports</td>
+</tr>
+<tr>
+<td><code>nmap -sV 127.0.0.1</code></td>
+<td>Also tries to identify the service and version on each open port</td>
+</tr>
+<tr>
+<td><code>nmap -sn 192.168.1.0/24</code></td>
+<td>Lists live devices on your own home network</td>
+</tr>
+</tbody>
+</table>
+<h3>Reading the output</h3>
+<pre><code class="language-text">PORT     STATE  SERVICE
+22/tcp   open   ssh
+80/tcp   open   http
+3306/tcp open   mysql
+</code></pre>
+<ul>
+<li><code>open</code>: a program is listening and accepting connections.</li>
+<li><code>closed</code>: the port is reachable, but nothing is listening.</li>
+<li><code>filtered</code>: something, usually a firewall, is blocking the probe, so Nmap cannot tell.</li>
+</ul>
+<h3>The defender's view</h3>
+<p>A scan result is a to-do list. If you see a service you do not need, turn it off. If you see a database port such as 3306 open to the whole network, restrict it to localhost or block it with the firewall. Keep software updated, because the version numbers from <code>-sV</code> are exactly what attackers look up in vulnerability lists.</p>
+<h3>Real-world example</h3>
+<p>Security researchers regularly report databases that were left open to the internet by mistake. The cause is usually simple: a database was installed with its port reachable from outside, and nobody checked. A scan from another machine would have shown that port as open.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Scanning only <code>127.0.0.1</code>. That shows what your own machine sees. To see what other devices can reach, scan your machine's network address from a second device on your own network.</li>
+<li>Reading <code>closed</code> as "protected". It only means nothing is listening right now.</li>
+<li>Forgetting that scans leave traces in logs. A scan of your own server is a good way to see what a SOC analyst would see.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Run <code>nmap -p 8000 127.0.0.1</code>. It should say <code>closed</code>.</li>
+<li>In another terminal, start <code>python -m http.server 8000</code>.</li>
+<li>Run the scan again. Port 8000 should now be <code>open</code>.</li>
+<li>Run <code>nmap -sV -p 8000 127.0.0.1</code> and see what Nmap reports for the service.</li>
+<li>Stop the server and scan once more to confirm the port is closed.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Nmap shows what is reachable, which is what an attacker would see first.</li>
+<li>Always get permission before you scan anything you do not own.</li>
+<li>Fix what a scan shows: close unused ports, restrict databases, patch software.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Course quiz</h2>
+<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
+<h3>Lesson 1 questions</h3>
+<p><strong>Q1.</strong> (Level 1) What does an IP address identify?</p>
+<ul>
+<li>A) The colour theme of a website</li>
+<li>B) A device on a network</li>
+<li>C) A user's password</li>
+<li>D) A type of file</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> An IP address is the network address of a device, so packets know where to go.</p></details>
+<p><strong>Q2.</strong> (Level 1) Which port does HTTPS use by default?</p>
+<ul>
+<li>A) 21</li>
+<li>B) 80</li>
+<li>C) 443</li>
+<li>D) 22</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> Port 80 is plain HTTP, 22 is SSH, and 443 is HTTPS.</p></details>
+<p><strong>Q3.</strong> (Level 2) Which protocol uses the SYN, SYN-ACK, ACK handshake?</p>
+<ul>
+<li>A) TCP</li>
+<li>B) UDP</li>
+<li>C) ICMP</li>
+<li>D) DNS</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> TCP sets up a connection with that three-step handshake before it sends data.</p></details>
+<h3>Lesson 2 questions</h3>
+<p><strong>Q4.</strong> (Level 2) What is packet sniffing?</p>
+<ul>
+<li>A) Flooding a server with requests</li>
+<li>B) Blocking ports on a firewall</li>
+<li>C) Encrypting network traffic</li>
+<li>D) Capturing traffic as it passes across a network</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> Sniffing means capturing packets, which exposes anything sent without encryption.</p></details>
+<p><strong>Q5.</strong> (Level 3) What is the difference between an IDS and an IPS?</p>
+<ul>
+<li>A) An IDS blocks traffic and an IPS only alerts</li>
+<li>B) An IDS only raises alerts, while an IPS can also block traffic</li>
+<li>C) They are the same thing</li>
+<li>D) An IDS encrypts traffic and an IPS decrypts it</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> An IDS detects and alerts. An IPS sits in the traffic path and can stop what it detects.</p></details>
+<p><strong>Q6.</strong> (Level 3) You are on cafe Wi-Fi and a bank login page shows a certificate warning. What is the safest action?</p>
+<ul>
+<li>A) Click "continue anyway" because you are in a hurry</li>
+<li>B) Enter a fake password first to test the site</li>
+<li>C) Do not continue. Leave the page and use a trusted connection or a VPN</li>
+<li>D) Turn off the browser warnings</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> A certificate warning on a login page can mean a MITM attack. Do not send credentials until you are on a trusted connection.</p></details>
+<h3>Lesson 3 questions</h3>
+<p><strong>Q7.</strong> (Level 4) In Nmap output, what does the state <code>filtered</code> usually mean?</p>
+<ul>
+<li>A) Something, often a firewall, is blocking the probe, so Nmap cannot tell if the port is open</li>
+<li>B) The port is open and the service is encrypted</li>
+<li>C) The port does not exist</li>
+<li>D) The scan finished successfully</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> A filtered port gives no clear reply, which usually means a firewall is dropping or blocking the probe.</p></details>
+<p><strong>Q8.</strong> (Level 4) You scan your lab server from another machine and see port 3306 (MySQL) open. Only the web app on the same server needs the database. What should you do?</p>
+<ul>
+<li>A) Leave it open, because attackers rarely check that port</li>
+<li>B) Change the web page colours</li>
+<li>C) Restart the router</li>
+<li>D) Restrict MySQL to localhost or block port 3306 with the firewall</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> A database that only local software uses should not accept connections from the network.</p></details>
+<p><strong>Q9.</strong> (Level 5) A friend asks you to scan their neighbour's Wi-Fi router "just for practice". What is the right response?</p>
+<ul>
+<li>A) Do it, since scanning is harmless</li>
+<li>B) Refuse. Only scan systems you own or have written permission to test</li>
+<li>C) Use a VPN so nobody finds out</li>
+<li>D) Do it but only on weekends</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Scanning without permission can be illegal. Practise on your own lab or on targets built for testing.</p></details>
+</section>

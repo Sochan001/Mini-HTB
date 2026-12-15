@@ -1,0 +1,313 @@
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#lesson-1">Lesson 1: Forensics basics and chain of custody</a></li>
+  <li><a href="#lesson-2">Lesson 2: File metadata, hidden data and recovery</a></li>
+  <li><a href="#lesson-3">Lesson 3: Reading logs and writing a short report</a></li>
+  <li><a href="#quiz">Course quiz</a></li>
+</ol>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>Digital forensics is the work of finding, protecting and examining digital evidence so that the findings can be trusted. This course covers the basics. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p><strong>Important:</strong> practise only on your own files, your own devices, and sample data you create. Never examine someone else's device or accounts without permission.</p>
+</section>
+
+<section id="lesson-1">
+<h2>Lesson 1: Forensics basics and chain of custody</h2>
+<p>Forensics is used after something has gone wrong: a hacked server, a stolen laptop, an employee leaking data. The goal is to find out what happened and to keep the evidence in a state that others can check.</p>
+<figure class="course-figure" id="c4-l1">
+<h3>Lesson 1: The forensic process, chain of custody and volatility</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 256" role="img" aria-label="Five forensic steps: identify, preserve, collect, analyse, report. A chain of custody bar spans all of them. Below, evidence is collected from most to least volatile: RAM, network, disk, then logs and backups.">
+<rect class="box" x="16" y="20" width="112" height="52" rx="8"/><text class="t c" x="72" y="42">Identify</text><text class="s c" x="72" y="60">find evidence</text>
+<rect class="box" x="150" y="20" width="112" height="52" rx="8"/><text class="t c" x="206" y="42">Preserve</text><text class="s c" x="206" y="60">stop changes</text>
+<rect class="box" x="284" y="20" width="112" height="52" rx="8"/><text class="t c" x="340" y="42">Collect</text><text class="s c" x="340" y="60">copy and hash</text>
+<rect class="box" x="418" y="20" width="112" height="52" rx="8"/><text class="t c" x="474" y="42">Analyse</text><text class="s c" x="474" y="60">examine the copy</text>
+<rect class="box" x="552" y="20" width="112" height="52" rx="8"/><text class="t c" x="608" y="42">Report</text><text class="s c" x="608" y="60">write it up</text>
+<line class="arr" x1="130" y1="46" x2="146" y2="46" marker-end="url(#ah)"/><line class="arr" x1="264" y1="46" x2="280" y2="46" marker-end="url(#ah)"/><line class="arr" x1="398" y1="46" x2="414" y2="46" marker-end="url(#ah)"/><line class="arr" x1="532" y1="46" x2="548" y2="46" marker-end="url(#ah)"/>
+<rect class="box-acc" x="16" y="88" width="648" height="36" rx="8"/><text class="tt c" x="340" y="111">Chain of custody: who handled the evidence, when, and where it was kept</text>
+<text class="t" x="16" y="156">Collect the most volatile evidence first</text>
+<rect class="box-bad" x="16" y="168" width="148" height="44" rx="8"/><text class="tt c" x="90" y="187">RAM</text><text class="s c" x="90" y="203">lost at power off</text>
+<rect class="box-warn" x="188" y="168" width="148" height="44" rx="8"/><text class="tt c" x="262" y="187">Network</text><text class="s c" x="262" y="203">short-lived</text>
+<rect class="box" x="360" y="168" width="148" height="44" rx="8"/><text class="tt c" x="434" y="187">Disk</text><text class="s c" x="434" y="203">stays on disk</text>
+<rect class="box-ok" x="532" y="168" width="132" height="44" rx="8"/><text class="tt c" x="598" y="187">Logs, backups</text><text class="s c" x="598" y="203">most durable</text>
+<line class="arr" x1="168" y1="190" x2="184" y2="190" marker-end="url(#ah)"/><line class="arr" x1="340" y1="190" x2="356" y2="190" marker-end="url(#ah)"/><line class="arr" x1="512" y1="190" x2="528" y2="190" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="240">Most volatile on the left, most durable on the right.</text>
+</svg></div>
+<figcaption>The process runs left to right. The custody record covers every step.</figcaption>
+</figure>
+<h3>The forensic process</h3>
+<ol>
+<li><strong>Identify:</strong> work out what could hold evidence (computers, phones, servers, logs, cloud accounts).</li>
+<li><strong>Preserve:</strong> stop the evidence from changing or being lost.</li>
+<li><strong>Collect:</strong> copy the evidence in a careful, documented way.</li>
+<li><strong>Analyse:</strong> examine the copy and look for answers.</li>
+<li><strong>Report:</strong> write down what you did and what you found.</li>
+</ol>
+<h3>Order of volatility</h3>
+<p>Some evidence disappears faster than other evidence. Collect the most volatile first:</p>
+<ol>
+<li>Memory (RAM) and running processes</li>
+<li>Network connections</li>
+<li>Disk contents</li>
+<li>Logs, backups and archives</li>
+</ol>
+<p>If you power off a running computer too early, everything in its memory is gone. That can include open network connections, running programs, and sometimes encryption keys that were never written to the disk.</p>
+<h3>Work on copies</h3>
+<p>Investigators make a forensic image, which is a bit-for-bit copy of a drive, and examine the copy. The original stays untouched. A write blocker is a device or setting that lets you read a drive without writing anything to it. Even opening a file on a normal computer can change its "last accessed" time, which is why the care matters.</p>
+<h3>Hashes prove nothing changed</h3>
+<p>A hash such as SHA-256 turns a file into a short fixed-length fingerprint. Change a single character in the file and the hash changes completely. Investigators hash the original and the image. If the two hashes match, the copy is exact.</p>
+<h3>Chain of custody</h3>
+<p>Chain of custody is a written record of who handled the evidence, when, where it was stored, and why. If there is a gap in that record, someone can argue that the evidence was changed, and it may not be accepted.</p>
+<h3>Real-world example</h3>
+<p>A company finds that a laptop was used to copy customer data before an employee left. The investigator does not log in and look around. They record the laptop's condition, photograph it, make a write-blocked image of the drive, hash both, and lock the original away with a signed custody form. Weeks later, when the employee's lawyer asks whether anyone could have altered the files, the records answer the question.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Browsing the original device "just to have a quick look".</li>
+<li>Forgetting to write down times and names as you go. Memory is not a record.</li>
+<li>Analysing the only copy. Always keep a verified master and work on a second copy.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Create a text file called <code>evidence.txt</code> with a few lines of text.</li>
+<li>Hash it. Linux or macOS: <code>sha256sum evidence.txt</code>. Windows PowerShell: <code>Get-FileHash evidence.txt -Algorithm SHA256</code>.</li>
+<li>Copy the file and hash the copy. The hashes should match.</li>
+<li>Change one character in the copy and hash it again. Compare the results.</li>
+<li>Write a three-line custody record: who handled the file, when, and what you did.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Collect the most volatile evidence first.</li>
+<li>Examine copies, never the original.</li>
+<li>Matching hashes show a copy is exact.</li>
+<li>Chain of custody records who handled the evidence and when.</li>
+</ul>
+</section>
+
+<section id="lesson-2">
+<h2>Lesson 2: File metadata, hidden data and recovery</h2>
+<figure class="course-figure" id="c4-l2">
+<h3>Lesson 2: File signatures</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 282" role="img" aria-label="A file named holiday.txt starts with the bytes 89 50 4E 47, which means it is really a PNG image. A table lists signatures for JPEG, PNG, PDF and ZIP.">
+<rect class="box" x="16" y="20" width="150" height="60" rx="8"/><text class="t c" x="91" y="46">holiday.txt</text><text class="s c" x="91" y="64">the name says text</text>
+<line class="arr arrA" x1="170" y1="50" x2="206" y2="50" marker-end="url(#ahA)"/>
+<rect class="box-acc" x="210" y="20" width="454" height="60" rx="8"/><text class="m c" x="437" y="46">89 50 4E 47 0D 0A 1A 0A</text><text class="s c" x="437" y="66">the first bytes say this is really a PNG image</text>
+<text class="t" x="16" y="120">Common signatures</text>
+<rect class="box" x="16" y="132" width="648" height="30" rx="8"/><text class="t" x="32" y="152">JPEG</text><text class="m" x="190" y="152">FF D8 FF</text><text class="s" x="440" y="152">photos</text>
+<rect class="box" x="16" y="166" width="648" height="30" rx="8"/><text class="t" x="32" y="186">PNG</text><text class="m" x="190" y="186">89 50 4E 47</text><text class="s" x="440" y="186">images</text>
+<rect class="box" x="16" y="200" width="648" height="30" rx="8"/><text class="t" x="32" y="220">PDF</text><text class="m" x="190" y="220">25 50 44 46</text><text class="s" x="440" y="220">the text %PDF</text>
+<rect class="box" x="16" y="234" width="648" height="30" rx="8"/><text class="t" x="32" y="254">ZIP</text><text class="m" x="190" y="254">50 4B 03 04</text><text class="s" x="440" y="254">the text PK, also .docx files</text>
+</svg></div>
+<figcaption>The extension can be renamed. The first bytes show the real type.</figcaption>
+</figure>
+<h3>Metadata</h3>
+<p>Metadata is data about data. A photo from a phone can carry EXIF data: camera model, date and time, and sometimes GPS coordinates. Office documents can store the author, the creation date and the editing history. Investigators read this to build a timeline.</p>
+<p>This also works as a privacy lesson. Photos posted online can reveal where they were taken unless the location data is removed. Many social networks strip it when you upload, but not all of them do, and not when you send a photo as a file.</p>
+<h3>File signatures</h3>
+<p>Every file type begins with a known pattern of bytes, called a signature or magic bytes. Changing the extension does not change them.</p>
+<table>
+<thead>
+<tr>
+<th>File type</th>
+<th>First bytes (hex)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG</td>
+<td><code>FF D8 FF</code></td>
+</tr>
+<tr>
+<td>PNG</td>
+<td><code>89 50 4E 47</code></td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>25 50 44 46</code> (the text <code>%PDF</code>)</td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td><code>50 4B 03 04</code> (the text <code>PK</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>A file called <code>holiday.txt</code> that starts with <code>89 50 4E 47</code> is really a PNG image. The <code>file</code> command on Linux and macOS checks this for you. Office files such as <code>.docx</code> are ZIP files inside, so they start with <code>PK</code> too.</p>
+<h3>Hidden data</h3>
+<p>Data can hide in places people do not look. A file can have extra content added after its normal end, or a message can be hidden inside the pixels of an image (steganography). Some tools that help:</p>
+<ul>
+<li><code>strings</code> prints readable text inside any file.</li>
+<li><code>exiftool</code> shows metadata.</li>
+<li><code>binwalk</code> looks for files embedded inside other files.</li>
+<li><code>xxd</code> shows the raw bytes in hex.</li>
+</ul>
+<h3>Deleted files</h3>
+<p>When you delete a file, the operating system usually removes its entry from the directory and marks the space as free. The data stays on the disk until something else overwrites it, so tools such as Autopsy, PhotoRec and TestDisk can often recover it. On modern SSDs, the TRIM feature can erase freed space quickly, which makes recovery harder. Recovery is done on a forensic image, not on the original drive.</p>
+<h3>Real-world example</h3>
+<p>In December 2012, a news site published a photo of a wanted man, taken with a phone, as part of an interview. The image still had its GPS coordinates in the EXIF data, and readers read the coordinates and found where it was taken. Nobody hacked anything. The location was in the file the whole time.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Trusting a file extension. Check the signature.</li>
+<li>Looking only at visible content. Check metadata and strings too.</li>
+<li>Running recovery tools on the original drive, which can overwrite the data you are trying to find.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Take a photo with your phone and copy it to your computer.</li>
+<li>Run <code>exiftool photo.jpg</code> and look for the camera model, the date and any GPS fields.</li>
+<li>Make a copy of the photo and rename it to <code>notes.txt</code>. Run <code>file notes.txt</code> and see what it reports.</li>
+<li>Run <code>strings photo.jpg | head -20</code> and see what readable text appears.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Metadata can show when, where and with what a file was made.</li>
+<li>File signatures show the real type of a file, whatever its name says.</li>
+<li>Deleted files often remain on the disk until they are overwritten.</li>
+</ul>
+</section>
+
+<section id="lesson-3">
+<h2>Lesson 3: Reading logs and writing a short report</h2>
+<figure class="course-figure" id="c4-l3">
+<h3>Lesson 3: A log timeline</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 268" role="img" aria-label="A timeline of four log events from one address: three failed logins at 02:14:01, 02:14:03 and 02:14:06, then a successful login at 02:14:09. The pattern fits password guessing but needs more evidence.">
+<line class="axis" x1="60" y1="28" x2="60" y2="186"/>
+<circle class="dot" cx="60" cy="40" r="7"/><text class="m" x="84" y="45">02:14:01</text><text class="t" x="190" y="45">Failed password for root</text><text class="mm e" x="664" y="45">203.0.113.50</text>
+<circle class="dot" cx="60" cy="84" r="7"/><text class="m" x="84" y="89">02:14:03</text><text class="t" x="190" y="89">Failed password for root</text><text class="mm e" x="664" y="89">203.0.113.50</text>
+<circle class="dot" cx="60" cy="128" r="7"/><text class="m" x="84" y="133">02:14:06</text><text class="t" x="190" y="133">Failed password for admin</text><text class="mm e" x="664" y="133">203.0.113.50</text>
+<circle class="dot dot-warn" cx="60" cy="172" r="7"/><text class="m" x="84" y="177">02:14:09</text><text class="t" x="190" y="177">Accepted password for admin</text><text class="mm e" x="664" y="177">203.0.113.50</text>
+<rect class="box-warn" x="16" y="206" width="648" height="48" rx="8"/><text class="t c" x="340" y="228">Same address, three failures, then a success.</text><text class="s c" x="340" y="246">This fits password guessing, but a report should say it needs more evidence.</text>
+</svg></div>
+<figcaption>Putting events in time order makes the pattern visible. The address is a documentation address, so no real system is involved.</figcaption>
+</figure>
+<h3>What logs are</h3>
+<p>A log is a record of events written by a system or an application. Common sources:</p>
+<ul>
+<li>Linux login events: <code>/var/log/auth.log</code> (Debian and Ubuntu) or <code>/var/log/secure</code> (Red Hat family)</li>
+<li>Web server access logs</li>
+<li>Windows Event Viewer: event ID 4625 is a failed logon and 4624 is a successful logon</li>
+</ul>
+<h3>Reading a log</h3>
+<p>These sample lines use <code>203.0.113.50</code>, an address reserved for documentation, so nobody real is involved:</p>
+<pre><code class="language-text">Dec 10 02:14:01 server sshd[2211]: Failed password for root from 203.0.113.50 port 51122 ssh2
+Dec 10 02:14:03 server sshd[2213]: Failed password for root from 203.0.113.50 port 51130 ssh2
+Dec 10 02:14:06 server sshd[2215]: Failed password for admin from 203.0.113.50 port 51141 ssh2
+Dec 10 02:14:09 server sshd[2217]: Accepted password for admin from 203.0.113.50 port 51150 ssh2
+</code></pre>
+<p>The same address failed three times in eight seconds and then logged in as <code>admin</code>. That pattern fits password guessing that worked. It does not prove it, and a good report says so. The person could also have mistyped twice and then remembered the right password.</p>
+<p>To count failed logins per address on Linux:</p>
+<pre><code class="language-bash">grep &quot;Failed password&quot; auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr
+</code></pre>
+<p>Always note the time zone of a log, and whether the system clock was accurate. Times from different systems only line up if the clocks agree.</p>
+<h3>Building a timeline</h3>
+<p>A timeline puts events from different sources into one list in time order: the login from the auth log, the file access from the web log, the process start from the Windows log. Patterns that were invisible in separate logs become clear when you see them side by side.</p>
+<h3>Writing the report</h3>
+<p>A short forensic report has these sections:</p>
+<ol>
+<li><strong>Summary:</strong> what happened, in two or three sentences.</li>
+<li><strong>Scope:</strong> what you examined and what you did not.</li>
+<li><strong>Evidence:</strong> each item, with its hash.</li>
+<li><strong>Timeline:</strong> events in order, with times.</li>
+<li><strong>Findings:</strong> what the evidence shows.</li>
+<li><strong>Conclusion and recommendations.</strong></li>
+</ol>
+<p>Keep facts and opinions apart. Write "The log shows three failed logins followed by a successful login", not "The hacker guessed the password".</p>
+<h3>Real-world example</h3>
+<p>A small business notices that its web server was slow all night. The admin collects the auth log and the web log, hashes both, and puts the events on a timeline. The auth log shows hundreds of failed logins from one address, followed by one success. The web log shows a new file uploaded two minutes later. The timeline is what connects the two events and tells the story.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Ignoring time zones, so events from two systems appear to be hours apart.</li>
+<li>Writing conclusions the evidence does not support.</li>
+<li>Saving only your summary and not the original logs.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Save the four sample log lines above into a file called <code>auth.log</code>.</li>
+<li>Run the <code>grep</code> command and read the output.</li>
+<li>Write a five-line report: summary, evidence, timeline, finding, recommendation. Use only facts the log shows.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Logs show who did what, and when.</li>
+<li>Count and sort events to find patterns.</li>
+<li>A report separates facts from conclusions.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Course quiz</h2>
+<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
+<h3>Lesson 1 questions</h3>
+<p><strong>Q1.</strong> (Level 1) What does the chain of custody record?</p>
+<ul>
+<li>A) The size of the hard drive</li>
+<li>B) The price of the evidence</li>
+<li>C) The software used to browse the web</li>
+<li>D) Who handled the evidence, when, and where it was kept</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> The record lets others trust that the evidence was not changed.</p></details>
+<p><strong>Q2.</strong> (Level 2) Which evidence is the most volatile?</p>
+<ul>
+<li>A) Backup tapes</li>
+<li>B) Memory (RAM)</li>
+<li>C) Printed documents</li>
+<li>D) Archived logs</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> RAM contents vanish when power is lost, so you collect it first.</p></details>
+<p><strong>Q3.</strong> (Level 2) Two SHA-256 hashes match, one from the original drive and one from the forensic image. What does that show?</p>
+<ul>
+<li>A) The copy is exact</li>
+<li>B) The drive is encrypted</li>
+<li>C) The files were deleted</li>
+<li>D) The owner is innocent</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> A matching hash means the data is identical, so the copy is an exact one.</p></details>
+<h3>Lesson 2 questions</h3>
+<p><strong>Q4.</strong> (Level 2) A file starts with the bytes <code>89 50 4E 47</code>. What type of file is it?</p>
+<ul>
+<li>A) PDF</li>
+<li>B) PNG</li>
+<li>C) ZIP</li>
+<li>D) JPEG</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Those bytes are the PNG signature. The file name and extension do not matter.</p></details>
+<p><strong>Q5.</strong> (Level 3) Why can a deleted file often be recovered?</p>
+<ul>
+<li>A) Deleting never does anything</li>
+<li>B) The file is stored in the cloud</li>
+<li>C) The system only marks its space as free, and the data stays until overwritten</li>
+<li>D) Recovery tools can predict the future</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> Deleting usually removes the directory entry, not the data blocks.</p></details>
+<p><strong>Q6.</strong> (Level 3) What can EXIF data in a photo contain?</p>
+<ul>
+<li>A) The camera model, date and sometimes GPS location</li>
+<li>B) The phone's password</li>
+<li>C) The owner's bank balance</li>
+<li>D) Nothing at all</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> EXIF stores details about how and where a photo was taken.</p></details>
+<h3>Lesson 3 questions</h3>
+<p><strong>Q7.</strong> (Level 4) What does Windows event ID 4625 record?</p>
+<ul>
+<li>A) A new process was created</li>
+<li>B) A successful logon</li>
+<li>C) The system was shut down</li>
+<li>D) A failed logon</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> 4625 records a failed logon. 4624 is a successful one.</p></details>
+<p><strong>Q8.</strong> (Level 4) A log shows three failed logins for <code>admin</code> from one address, then a successful login for <code>admin</code> from the same address a few seconds later. What is the best interpretation?</p>
+<ul>
+<li>A) It fits password guessing that worked, but more evidence is needed to be sure</li>
+<li>B) It proves that data was stolen</li>
+<li>C) It is certainly a normal user, so nothing needs checking</li>
+<li>D) It means the log is corrupt</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> The pattern is suspicious, but a log alone cannot prove intent. A good analyst checks more evidence before concluding.</p></details>
+<p><strong>Q9.</strong> (Level 5) Which sentence belongs in a forensic report?</p>
+<ul>
+<li>A) "A hacker stole all the data."</li>
+<li>B) "The log shows three failed logins followed by one successful login for admin from the same address at 02:14."</li>
+<li>C) "The user forgot their password, so there is no issue."</li>
+<li>D) "The server is definitely compromised."</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> A report states what the evidence shows. It does not claim things the log cannot prove.</p></details>
+</section>

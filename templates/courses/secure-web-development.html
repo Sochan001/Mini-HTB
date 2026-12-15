@@ -1,0 +1,404 @@
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#lesson-1">Lesson 1: OWASP Top 10 overview</a></li>
+  <li><a href="#lesson-2">Lesson 2: Passwords, hashing and sessions</a></li>
+  <li><a href="#lesson-3">Lesson 3: Input validation, security headers and HTTPS</a></li>
+  <li><a href="#quiz">Course quiz</a></li>
+</ol>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>Course 2 showed how web apps get attacked. This course covers how to build them so those attacks fail. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+</section>
+
+<section id="lesson-1">
+<h2>Lesson 1: OWASP Top 10 overview</h2>
+<p>OWASP (the Open Worldwide Application Security Project) is a non-profit that publishes free security guides. Its best-known document is the OWASP Top 10, a list of the biggest risks to web applications. It is updated every few years from real vulnerability data. The latest edition is from 2025.</p>
+<p>The list is for awareness. It is not a full testing checklist, but it is a good map of where to look first.</p>
+<figure class="course-figure" id="c3-l1">
+<h3>Lesson 1: OWASP Top 10 (2025)</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 228" role="img" aria-label="Ten tiles, A01 to A10, one for each OWASP Top 10 2025 category. A01 Broken access control and A05 Injection are highlighted.">
+<rect class="box-acc" x="16" y="16" width="124" height="80" rx="8"/><text class="s c" x="78" y="38">A01</text><text class="tt c" x="78" y="60">Broken access</text><text class="tt c" x="78" y="78">control</text>
+<rect class="box" x="148" y="16" width="124" height="80" rx="8"/><text class="s c" x="210" y="38">A02</text><text class="tt c" x="210" y="60">Security</text><text class="tt c" x="210" y="78">misconfiguration</text>
+<rect class="box" x="280" y="16" width="124" height="80" rx="8"/><text class="s c" x="342" y="38">A03</text><text class="tt c" x="342" y="60">Supply chain</text><text class="tt c" x="342" y="78">failures</text>
+<rect class="box" x="412" y="16" width="124" height="80" rx="8"/><text class="s c" x="474" y="38">A04</text><text class="tt c" x="474" y="60">Cryptographic</text><text class="tt c" x="474" y="78">failures</text>
+<rect class="box-acc" x="544" y="16" width="124" height="80" rx="8"/><text class="s c" x="606" y="38">A05</text><text class="tt c" x="606" y="69">Injection</text>
+<rect class="box" x="16" y="104" width="124" height="80" rx="8"/><text class="s c" x="78" y="126">A06</text><text class="tt c" x="78" y="148">Insecure</text><text class="tt c" x="78" y="166">design</text>
+<rect class="box" x="148" y="104" width="124" height="80" rx="8"/><text class="s c" x="210" y="126">A07</text><text class="tt c" x="210" y="148">Authentication</text><text class="tt c" x="210" y="166">failures</text>
+<rect class="box" x="280" y="104" width="124" height="80" rx="8"/><text class="s c" x="342" y="126">A08</text><text class="tt c" x="342" y="148">Integrity</text><text class="tt c" x="342" y="166">failures</text>
+<rect class="box" x="412" y="104" width="124" height="80" rx="8"/><text class="s c" x="474" y="126">A09</text><text class="tt c" x="474" y="148">Logging and</text><text class="tt c" x="474" y="166">alerting failures</text>
+<rect class="box" x="544" y="104" width="124" height="80" rx="8"/><text class="s c" x="606" y="126">A10</text><text class="tt c" x="606" y="148">Exceptional</text><text class="tt c" x="606" y="166">conditions</text>
+<text class="s c" x="340" y="212">Highlighted: the two categories the Course 2 labs test most.</text>
+</svg></div>
+<figcaption>Names are shortened to fit. See the table in the lesson, or owasp.org/Top10, for the full wording.</figcaption>
+</figure>
+<h3>The OWASP Top 10 (2025 edition)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>Broken Access Control</td>
+<td>Users can see or do things they should not (IDOR, forced browsing)</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>Security Misconfiguration</td>
+<td>Default passwords, open admin pages, debug mode left on</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>Software Supply Chain Failures</td>
+<td>A library or tool you depend on is vulnerable or has been tampered with</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>Cryptographic Failures</td>
+<td>Weak or missing encryption and hashing, plain-text passwords</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>Injection</td>
+<td>Input treated as code (SQL injection, XSS)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Insecure Design</td>
+<td>The feature is flawed by design, so no amount of clean code fixes it</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>Authentication Failures</td>
+<td>Weak passwords allowed, no brute-force limits, bad session handling</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>Software or Data Integrity Failures</td>
+<td>Updates or data are trusted without checking they are genuine</td>
+</tr>
+<tr>
+<td>A09</td>
+<td>Logging and Alerting Failures</td>
+<td>Attacks happen and nobody notices, because nothing is logged or alerted</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Mishandling of Exceptional Conditions</td>
+<td>Errors and failures are handled badly, for example leaking details or failing open</td>
+</tr>
+</tbody>
+</table>
+<p>The names can change slightly between editions, so check the official page at <code>owasp.org/Top10</code> for the current wording.</p>
+<h3>Reading the list as a developer</h3>
+<p>Some categories are about code you write: injection, authentication, access control. Others are about everything around the code: configuration, the libraries you install, the way you design a feature, and whether you would notice an attack. That is why security is not one step at the end of a project. It runs from design through to running the app.</p>
+<p>A few of these deserve a closer look because they are easy to overlook:</p>
+<ul>
+<li><strong>Supply chain failures:</strong> your project is mostly other people's code. Every library in <code>requirements.txt</code> is a dependency you trust. Keep them updated and install only what you need.</li>
+<li><strong>Security misconfiguration:</strong> running Flask with <code>debug=True</code> on a real server is a classic example, because the debug page can reveal code and internal details.</li>
+<li><strong>Logging and alerting failures:</strong> if nobody records failed logins, an attack can go on for weeks without anyone knowing.</li>
+</ul>
+<h3>Real-world example</h3>
+<p>A team reviews a new "reset password" feature before release. They go down the list. A01: can a user reset someone else's password by changing an ID? A05: is the email field passed safely to the database? A07: can someone try unlimited reset requests? A09: are reset attempts logged? One feature, four questions, and each one is a real bug that has shipped in real products.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Treating the Top 10 as a complete checklist. It is a starting point.</li>
+<li>Fixing one category and ignoring the rest.</li>
+<li>Leaving debug mode, default accounts or test data in a live app.</li>
+</ul>
+<h3>Three layers of building securely</h3>
+<pre><code class="language-text">Design  --&gt;  Build  --&gt;  Run
+Threat       Validate    Patch libraries,
+thinking     input,      configure safely,
+             hash        log and monitor
+             passwords
+</code></pre>
+<h3>Try it yourself</h3>
+<p>Pick three features of your own project, for example login, a search box and the admin page. For each one, write down which OWASP categories apply and what you did, or will do, about them.</p>
+<h3>Key takeaways</h3>
+<ul>
+<li>The OWASP Top 10 is a list of common web risks, grouped into categories.</li>
+<li>Broken Access Control is number one in the 2025 edition.</li>
+<li>Security covers design, code and running the app, not just code.</li>
+</ul>
+</section>
+
+<section id="lesson-2">
+<h2>Lesson 2: Passwords, hashing and sessions</h2>
+<figure class="course-figure" id="c3-l2">
+<h3>Lesson 2: Storing passwords and logging in</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 228" role="img" aria-label="Register: password, add salt, slow hash, store hash and salt. Log in: typed password, hash again with the stored salt, compare with the stored hash, then create a session if they match.">
+<text class="s" x="16" y="20">Register</text>
+<rect class="box" x="16" y="30" width="138" height="52" rx="8"/><text class="t c" x="85" y="52">Password</text><text class="s c" x="85" y="70">typed by the user</text>
+<rect class="box" x="186" y="30" width="138" height="52" rx="8"/><text class="t c" x="255" y="52">Add salt</text><text class="s c" x="255" y="70">random per user</text>
+<rect class="box" x="356" y="30" width="138" height="52" rx="8"/><text class="t c" x="425" y="52">Slow hash</text><text class="s c" x="425" y="70">bcrypt or Argon2</text>
+<rect class="box-acc" x="526" y="30" width="138" height="52" rx="8"/><text class="t c" x="595" y="52">Store</text><text class="s c" x="595" y="70">hash and salt only</text>
+<line class="arr" x1="158" y1="56" x2="182" y2="56" marker-end="url(#ah)"/><line class="arr" x1="328" y1="56" x2="352" y2="56" marker-end="url(#ah)"/><line class="arr" x1="498" y1="56" x2="522" y2="56" marker-end="url(#ah)"/>
+<text class="s" x="16" y="116">Log in</text>
+<rect class="box" x="16" y="126" width="138" height="52" rx="8"/><text class="t c" x="85" y="148">Typed password</text><text class="s c" x="85" y="166">from the login form</text>
+<rect class="box" x="186" y="126" width="138" height="52" rx="8"/><text class="t c" x="255" y="148">Hash again</text><text class="s c" x="255" y="166">with the stored salt</text>
+<rect class="box" x="356" y="126" width="138" height="52" rx="8"/><text class="t c" x="425" y="148">Compare</text><text class="s c" x="425" y="166">with the stored hash</text>
+<rect class="box-ok" x="526" y="126" width="138" height="52" rx="8"/><text class="t c" x="595" y="148">Match</text><text class="s c" x="595" y="166">create a session</text>
+<line class="arr" x1="158" y1="152" x2="182" y2="152" marker-end="url(#ah)"/><line class="arr" x1="328" y1="152" x2="352" y2="152" marker-end="url(#ah)"/><line class="arr" x1="498" y1="152" x2="522" y2="152" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="214">The site never stores or needs the original password.</text>
+</svg></div>
+<figcaption>Login repeats the same hashing steps and compares results. A match starts a session.</figcaption>
+</figure>
+<h3>Hashing is not encryption</h3>
+<p>Encryption can be reversed with a key. A hash cannot be reversed. It turns any input into a fixed-length string, and the same input always gives the same output. To check a password, you hash what the user typed and compare it with the stored hash. The site never needs the original password, so it should never store it.</p>
+<h3>Salt and slow hashes</h3>
+<p>If two users have the same password, plain hashing gives the same hash for both, and attackers can use precomputed tables of common password hashes. A salt is a random value added before hashing. It makes every hash different, even for identical passwords.</p>
+<p>Fast hashes such as MD5 or plain SHA-256 are bad for passwords because attackers can try billions of guesses per second. Use a slow, purpose-built algorithm such as bcrypt, scrypt or Argon2.</p>
+<p>Flask comes with helpers that salt and hash for you:</p>
+<pre><code class="language-python">from werkzeug.security import generate_password_hash, check_password_hash
+
+hashed = generate_password_hash(&quot;my-password&quot;)      # store this in the database
+check_password_hash(hashed, &quot;my-password&quot;)          # True
+check_password_hash(hashed, &quot;wrong-password&quot;)       # False
+</code></pre>
+<h3>Sessions</h3>
+<p>After a successful login, the server creates a session, and the browser holds a session ID in a cookie. Whoever has that cookie is treated as the logged-in user, so it must be protected:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>JavaScript cannot read the cookie, which limits damage from XSS</td>
+</tr>
+<tr>
+<td><code>Secure</code></td>
+<td>The cookie is only sent over HTTPS</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td>Limits when the browser sends the cookie on requests from other sites</td>
+</tr>
+<tr>
+<td>Expiry</td>
+<td>The session ends after a time limit</td>
+</tr>
+</tbody>
+</table>
+<p>In Flask:</p>
+<pre><code class="language-python">app.config[&quot;SESSION_COOKIE_HTTPONLY&quot;] = True
+app.config[&quot;SESSION_COOKIE_SECURE&quot;] = True       # needs HTTPS
+app.config[&quot;SESSION_COOKIE_SAMESITE&quot;] = &quot;Lax&quot;
+</code></pre>
+<p>Flask stores its session in a signed cookie, so your <code>SECRET_KEY</code> must be long, random and kept private. Logging out must clear the session on the server side.</p>
+<h3>Login mistakes to avoid</h3>
+<ul>
+<li>Telling the user whether the username or the password was wrong. Use one message: "Invalid username or password". Different messages let an attacker find out which usernames exist.</li>
+<li>Allowing unlimited login attempts. Add rate limiting or a temporary lockout.</li>
+<li>Allowing very short passwords. Set a minimum length on the server.</li>
+<li>Sending a user's password by email when they forget it. A reset feature should send a one-time link that expires.</li>
+</ul>
+<h3>Real-world example</h3>
+<p>In 2012, LinkedIn suffered a breach in which millions of password hashes were published. The passwords had been hashed with SHA-1 and no salt. Because that hash is fast and unsalted, attackers could crack many of the passwords quickly, and anyone who had reused their LinkedIn password elsewhere was at risk. A slow, salted hash would have made the same theft much less useful.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Copying a <code>SECRET_KEY</code> from a tutorial and leaving it in the code on GitHub.</li>
+<li>Using a fast hash because it "looks secure".</li>
+<li>Rolling your own password hashing instead of using the library.</li>
+<li>Forgetting that session cookies need <code>Secure</code> once the site uses HTTPS.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>In a Python shell, run <code>generate_password_hash("test123")</code> twice. Compare the two results. They differ because of the salt.</li>
+<li>Run <code>check_password_hash</code> with each hash and the same password. Both should return <code>True</code>.</li>
+<li>Open your app in a browser, press F12, go to Application, then Cookies. Look at the flags on your session cookie.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Store salted hashes made with a slow algorithm, never passwords.</li>
+<li>Protect session cookies with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code>.</li>
+<li>Use the same error message for every failed login, and limit attempts.</li>
+</ul>
+</section>
+
+<section id="lesson-3">
+<h2>Lesson 3: Input validation, security headers and HTTPS</h2>
+<figure class="course-figure" id="c3-l3">
+<h3>Lesson 3: Layers of defence for every request</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 204" role="img" aria-label="A request passes through four layers: validate input, parameterised query, encode output and security headers. HTTPS encrypts the whole trip.">
+<text class="s" x="16" y="20">Request in</text><text class="s e" x="664" y="20">Response out</text>
+<rect class="box" x="16" y="30" width="138" height="58" rx="8"/><text class="tt c" x="85" y="54">Validate input</text><text class="s c" x="85" y="72">allow-list rules</text>
+<rect class="box" x="186" y="30" width="138" height="58" rx="8"/><text class="tt c" x="255" y="54">Parameterised query</text><text class="s c" x="255" y="72">data stays data</text>
+<rect class="box" x="356" y="30" width="138" height="58" rx="8"/><text class="tt c" x="425" y="54">Encode output</text><text class="s c" x="425" y="72">escape HTML</text>
+<rect class="box" x="526" y="30" width="138" height="58" rx="8"/><text class="tt c" x="595" y="54">Security headers</text><text class="s c" x="595" y="72">CSP, HSTS, nosniff</text>
+<line class="arr" x1="158" y1="59" x2="182" y2="59" marker-end="url(#ah)"/><line class="arr" x1="328" y1="59" x2="352" y2="59" marker-end="url(#ah)"/><line class="arr" x1="498" y1="59" x2="522" y2="59" marker-end="url(#ah)"/>
+<rect class="box-acc" x="16" y="112" width="648" height="44" rx="8"/><text class="t c" x="340" y="139">HTTPS encrypts the whole trip between browser and server</text>
+<text class="s c" x="340" y="188">Each layer catches what the one before it missed.</text>
+</svg></div>
+<figcaption>No single control is enough. Use all of them together.</figcaption>
+</figure>
+<h3>Validate on the server</h3>
+<p>Checks in the browser, such as <code>required</code> or <code>minlength</code>, help users but protect nothing. Anyone can remove them with developer tools or Burp. The server has to validate every input again.</p>
+<p>Use an allow-list: define what is acceptable and reject everything else.</p>
+<ul>
+<li>Type: is it a number when a number is expected?</li>
+<li>Length: is it within the minimum and maximum?</li>
+<li>Format: does an email look like an email? Does a username contain only letters, numbers and underscores?</li>
+</ul>
+<p>Validation is one layer. Keep the others too: parameterised queries for the database and output encoding for HTML.</p>
+<p>For file uploads such as a profile picture:</p>
+<ul>
+<li>Check the extension and the real file type, not only the name.</li>
+<li>Set a maximum size.</li>
+<li>Rename the file yourself and never use the name the user gave.</li>
+<li>Store uploads where the server will not run them as code.</li>
+</ul>
+<h3>Security headers</h3>
+<p>Headers are extra instructions the server sends to the browser:</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Security-Policy</code></td>
+<td>Limits where scripts and styles can load from, which helps against XSS</td>
+</tr>
+<tr>
+<td><code>X-Content-Type-Options: nosniff</code></td>
+<td>Stops the browser guessing file types</td>
+</tr>
+<tr>
+<td><code>X-Frame-Options: DENY</code></td>
+<td>Stops other sites embedding your page in a frame (clickjacking)</td>
+</tr>
+<tr>
+<td><code>Strict-Transport-Security</code></td>
+<td>Tells browsers to use HTTPS only for your site</td>
+</tr>
+<tr>
+<td><code>Referrer-Policy</code></td>
+<td>Controls how much of your URL is shared with other sites</td>
+</tr>
+</tbody>
+</table>
+<p>In Flask you can add them to every response:</p>
+<pre><code class="language-python">@app.after_request
+def add_headers(resp):
+    resp.headers[&quot;X-Content-Type-Options&quot;] = &quot;nosniff&quot;
+    resp.headers[&quot;X-Frame-Options&quot;] = &quot;DENY&quot;
+    resp.headers[&quot;Content-Security-Policy&quot;] = &quot;default-src 'self'&quot;
+    return resp
+</code></pre>
+<p>A policy of <code>default-src 'self'</code> blocks inline scripts and styles, so you may need to adjust it for your pages.</p>
+<h3>HTTPS</h3>
+<p>HTTPS uses TLS to encrypt traffic and to prove the server is who it claims to be, using a certificate. Without it, anyone on the network path can read or change the traffic. Free certificates are available from Let's Encrypt. On your own computer, plain HTTP on localhost is fine for development, but a real site should always use HTTPS.</p>
+<h3>Real-world example</h3>
+<p>Clickjacking works like this. An attacker builds a page with a tempting button, and places your site inside an invisible frame on top of it. The visitor thinks they are clicking the attacker's button, but the click lands on a button on your site, for example "Delete account". The <code>X-Frame-Options: DENY</code> header tells the browser to refuse to show your site inside a frame, so the trick fails.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Validating only in the browser.</li>
+<li>Validating with a list of "bad" words instead of a list of what is allowed.</li>
+<li>Copying a long list of headers without testing. A strict policy can break your own pages.</li>
+<li>Using the file name the user supplied when saving an upload.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Open your app, press F12, go to the Network tab, click a request, and read its Response Headers.</li>
+<li>Add the three headers above in <code>after_request</code>, reload, and confirm they appear.</li>
+<li>Try submitting your signup form with the <code>minlength</code> attribute removed in developer tools. Check that your server still rejects the short password.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Validate on the server. Browser checks are only for convenience.</li>
+<li>Security headers add cheap protection.</li>
+<li>Use HTTPS for any real site.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Course quiz</h2>
+<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
+<h3>Lesson 1 questions</h3>
+<p><strong>Q1.</strong> (Level 1) What does the OWASP Top 10 list?</p>
+<ul>
+<li>A) The ten fastest web frameworks</li>
+<li>B) The ten most popular websites</li>
+<li>C) The most critical risks to web applications</li>
+<li>D) Ten free hacking tools</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> It is an awareness document that groups the biggest web application security risks.</p></details>
+<p><strong>Q2.</strong> (Level 1) Which category is number one in the OWASP Top 10 2025 list?</p>
+<ul>
+<li>A) Injection</li>
+<li>B) Broken Access Control</li>
+<li>C) Cryptographic Failures</li>
+<li>D) Insecure Design</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Broken Access Control stays at the top of the 2025 edition.</p></details>
+<p><strong>Q3.</strong> (Level 2) Which OWASP category covers SQL injection and XSS?</p>
+<ul>
+<li>A) Injection</li>
+<li>B) Cryptographic Failures</li>
+<li>C) Security Misconfiguration</li>
+<li>D) Logging and Alerting Failures</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> Both attacks treat user input as code, which is what the Injection category describes.</p></details>
+<h3>Lesson 2 questions</h3>
+<p><strong>Q4.</strong> (Level 2) How should a website store user passwords?</p>
+<ul>
+<li>A) In plain text</li>
+<li>B) Encrypted with a key stored next to them</li>
+<li>C) In a cookie</li>
+<li>D) As salted hashes made with a slow algorithm</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> Salted, slow hashes cannot be reversed, and the salt makes every hash different, so a stolen database does not reveal the passwords directly.</p></details>
+<p><strong>Q5.</strong> (Level 3) Which cookie flag stops JavaScript from reading the cookie?</p>
+<ul>
+<li>A) Secure</li>
+<li>B) SameSite</li>
+<li>C) HttpOnly</li>
+<li>D) Path</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> <code>HttpOnly</code> hides the cookie from scripts, which limits what an XSS bug can steal.</p></details>
+<p><strong>Q6.</strong> (Level 3) Your login page shows "Username found, but the password is wrong" for a real username and "Username not found" for a fake one. What is the problem?</p>
+<ul>
+<li>A) It is fine, because it helps users</li>
+<li>B) It makes the page slower</li>
+<li>C) It lets attackers discover which usernames exist</li>
+<li>D) It breaks the session cookie</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> Different messages allow username enumeration. Use one message for every failure: "Invalid username or password".</p></details>
+<h3>Lesson 3 questions</h3>
+<p><strong>Q7.</strong> (Level 4) Why is client-side validation alone not enough?</p>
+<ul>
+<li>A) It can be bypassed, so the server must validate too</li>
+<li>B) Browsers cannot validate text</li>
+<li>C) It makes pages load slower</li>
+<li>D) It only works on mobile</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> A user can remove or edit browser checks, or send requests directly, so the server must check everything.</p></details>
+<p><strong>Q8.</strong> (Level 4) Which header tells browsers to use HTTPS only for your site in the future?</p>
+<ul>
+<li>A) X-Frame-Options</li>
+<li>B) Referrer-Policy</li>
+<li>C) Content-Type</li>
+<li>D) Strict-Transport-Security</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> HSTS (<code>Strict-Transport-Security</code>) makes browsers refuse plain HTTP for your site.</p></details>
+<p><strong>Q9.</strong> (Level 5) A profile picture upload accepts any file, saves it with the original file name inside the public static folder, and has no size limit. Which set of fixes is best?</p>
+<ul>
+<li>A) Ask users nicely to upload images only</li>
+<li>B) Check the file type and size, rename the file, and store it where it cannot be run as code</li>
+<li>C) Only change the upload button colour</li>
+<li>D) Add a <code>required</code> attribute to the form field</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Server-side type and size checks, renaming, and safe storage together close the usual file upload attacks. Browser attributes and polite requests do nothing against a crafted request.</p></details>
+</section>

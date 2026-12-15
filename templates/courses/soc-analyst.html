@@ -1,0 +1,340 @@
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#lesson-1">Lesson 1: What a SOC does and how alerts flow</a></li>
+  <li><a href="#lesson-2">Lesson 2: Logs and SIEM basics</a></li>
+  <li><a href="#lesson-3">Lesson 3: Incident response steps and MITRE ATT&amp;CK intro</a></li>
+  <li><a href="#quiz">Course quiz</a></li>
+</ol>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>A SOC (security operations centre) watches an organisation's systems for attacks and responds when something looks wrong. This course covers the basics of that job. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+</section>
+
+<section id="lesson-1">
+<h2>Lesson 1: What a SOC does and how alerts flow</h2>
+<p>A SOC is a team, plus the tools and processes it uses, that monitors an organisation's networks, servers, laptops and cloud accounts for security problems. Many SOCs work around the clock, because attacks do not wait for office hours.</p>
+<figure class="course-figure" id="c5-l1">
+<h3>Lesson 1: How an alert flows through a SOC</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 190" role="img" aria-label="Five steps: detect, triage, investigate, respond, document. A false positive found at triage is closed with a note.">
+<rect class="box" x="16" y="20" width="112" height="52" rx="8"/><text class="t c" x="72" y="42">Detect</text><text class="s c" x="72" y="60">alert raised</text>
+<rect class="box-acc" x="150" y="20" width="112" height="52" rx="8"/><text class="t c" x="206" y="42">Triage</text><text class="s c" x="206" y="60">real? how bad?</text>
+<rect class="box" x="284" y="20" width="112" height="52" rx="8"/><text class="t c" x="340" y="42">Investigate</text><text class="s c" x="340" y="60">gather evidence</text>
+<rect class="box" x="418" y="20" width="112" height="52" rx="8"/><text class="t c" x="474" y="42">Respond</text><text class="s c" x="474" y="60">contain, escalate</text>
+<rect class="box" x="552" y="20" width="112" height="52" rx="8"/><text class="t c" x="608" y="42">Document</text><text class="s c" x="608" y="60">close the ticket</text>
+<line class="arr" x1="130" y1="46" x2="146" y2="46" marker-end="url(#ah)"/><line class="arr" x1="264" y1="46" x2="280" y2="46" marker-end="url(#ah)"/><line class="arr" x1="398" y1="46" x2="414" y2="46" marker-end="url(#ah)"/><line class="arr" x1="532" y1="46" x2="548" y2="46" marker-end="url(#ah)"/>
+<text class="s" x="16" y="92">SIEM, EDR or user report</text>
+<text class="s" x="290" y="92">Escalate to Tier 2 or 3 if serious</text>
+<line class="arr" x1="206" y1="76" x2="206" y2="116" marker-end="url(#ah)"/>
+<rect class="box-ok" x="130" y="120" width="152" height="52" rx="8"/><text class="t c" x="206" y="142">False positive</text><text class="s c" x="206" y="160">close with a note</text>
+</svg></div>
+<figcaption>Triage is the decision point. Many alerts end there as false positives.</figcaption>
+</figure>
+<h3>Roles</h3>
+<p>Job titles differ between companies, but the usual layout looks like this:</p>
+<ul>
+<li><strong>Tier 1 analyst:</strong> watches alerts, decides which are real, and escalates the serious ones.</li>
+<li><strong>Tier 2 analyst:</strong> investigates escalated alerts in more depth and starts the response.</li>
+<li><strong>Tier 3 analyst or threat hunter:</strong> handles complex incidents and searches for threats that no alert has caught.</li>
+<li><strong>SOC manager:</strong> runs the team and reports to the rest of the organisation.</li>
+</ul>
+<p>Tier 1 is the usual entry point into the field. It is a good place to learn what normal looks like, which is the base for spotting what is not.</p>
+<h3>Tools</h3>
+<ul>
+<li><strong>SIEM:</strong> collects logs from many systems and raises alerts.</li>
+<li><strong>EDR (endpoint detection and response):</strong> watches laptops and servers and can isolate them.</li>
+<li><strong>Firewall and email security logs:</strong> show network and phishing activity.</li>
+<li><strong>Ticketing system:</strong> records each alert and what was done about it.</li>
+</ul>
+<h3>How an alert flows</h3>
+<ol>
+<li><strong>Detect:</strong> a tool raises an alert.</li>
+<li><strong>Triage:</strong> the analyst decides if it is real and how serious it is.</li>
+<li><strong>Investigate:</strong> the analyst gathers more evidence.</li>
+<li><strong>Respond or escalate:</strong> contain the problem, or pass it to a senior analyst.</li>
+<li><strong>Document and close:</strong> write down what happened and what was done.</li>
+</ol>
+<h3>True and false positives</h3>
+<p>A true positive is an alert about real malicious activity. A false positive is an alert about harmless activity. SOCs get many false positives, and too many of them cause alert fatigue, where analysts start to ignore alerts. Part of the job is tuning rules so the alerts stay useful.</p>
+<p>There is a worse outcome than a false positive: a false negative, where a real attack raises no alert at all. That is why SOCs also hunt for threats instead of waiting for alerts.</p>
+<h3>Triage questions</h3>
+<ul>
+<li>What happened?</li>
+<li>Which device and which user are involved?</li>
+<li>Is this normal for them?</li>
+<li>How serious would it be if it were real?</li>
+<li>What should happen next?</li>
+</ul>
+<h3>Real-world example</h3>
+<p>At 3 a.m. an alert fires: an accountant's account logged in from another country. The Tier 1 analyst checks the context. The company VPN exits in that country, the login used the accountant's usual laptop, and the accountant was working late. It is a false positive. The analyst writes two lines in the ticket explaining why and closes it. The same alert from an unknown device, with a new password and a mailbox rule forwarding mail to an outside address, would be escalated at once.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Closing an alert without checking the context.</li>
+<li>Escalating everything. Seniors then stop trusting escalations.</li>
+<li>Writing nothing in the ticket. The next analyst has no way to know what was checked.</li>
+</ul>
+<h3>Try it yourself</h3>
+<p>Here is an alert: "User sam logged in from Nepal at 09:00 and from Brazil at 09:10."</p>
+<p>Answer the five triage questions in writing. Think of at least two harmless explanations (for example, a VPN) and one malicious one. Decide what you would check next.</p>
+<h3>Key takeaways</h3>
+<ul>
+<li>A SOC detects, investigates and responds to threats.</li>
+<li>Tier 1 triages, Tier 2 investigates, and Tier 3 handles the hard cases.</li>
+<li>Many alerts are false positives, so tuning matters.</li>
+</ul>
+</section>
+
+<section id="lesson-2">
+<h2>Lesson 2: Logs and SIEM basics</h2>
+<figure class="course-figure" id="c5-l2">
+<h3>Lesson 2: From logs to alerts in a SIEM</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 224" role="img" aria-label="Logs from servers, firewall, laptops and cloud flow into a SIEM that collects, normalises, searches and correlates them, producing alerts and dashboards.">
+<rect class="box" x="16" y="20" width="100" height="34" rx="8"/><text class="tt c" x="66" y="42">Servers</text>
+<rect class="box" x="16" y="64" width="100" height="34" rx="8"/><text class="tt c" x="66" y="86">Firewall</text>
+<rect class="box" x="16" y="108" width="100" height="34" rx="8"/><text class="tt c" x="66" y="130">Laptops</text>
+<rect class="box" x="16" y="152" width="100" height="34" rx="8"/><text class="tt c" x="66" y="174">Cloud</text>
+<line class="arr" x1="120" y1="37" x2="186" y2="37" marker-end="url(#ah)"/><line class="arr" x1="120" y1="81" x2="186" y2="81" marker-end="url(#ah)"/><line class="arr" x1="120" y1="125" x2="186" y2="125" marker-end="url(#ah)"/><line class="arr" x1="120" y1="169" x2="186" y2="169" marker-end="url(#ah)"/>
+<rect class="box-acc" x="190" y="20" width="290" height="166" rx="8"/>
+<text class="t c" x="335" y="46">SIEM</text>
+<text class="tt c" x="335" y="88">1. Collect logs</text><text class="tt c" x="335" y="118">2. Normalise the format</text><text class="tt c" x="335" y="148">3. Search and correlate</text>
+<rect class="box" x="540" y="48" width="124" height="44" rx="8"/><text class="t c" x="602" y="75">Alerts</text>
+<rect class="box" x="540" y="116" width="124" height="44" rx="8"/><text class="t c" x="602" y="143">Dashboards</text>
+<line class="arr" x1="484" y1="70" x2="536" y2="70" marker-end="url(#ah)"/><line class="arr" x1="484" y1="138" x2="536" y2="138" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="212">Rules such as &ldquo;five failed logins, then a success&rdquo; turn raw logs into alerts.</text>
+</svg></div>
+<figcaption>A SIEM is the place where scattered logs become something an analyst can search and act on.</figcaption>
+</figure>
+<h3>Logs</h3>
+<p>Almost every system writes logs: servers, firewalls, laptops, applications and cloud services. On their own they are scattered and hard to read. A SIEM (security information and event management) tool brings them into one place, puts them into a common format, lets you search them, and runs rules that raise alerts.</p>
+<h3>Correlation rules</h3>
+<p>A correlation rule combines events from one or more sources. For example:</p>
+<blockquote>
+<p>Five failed logins followed by a successful login from the same address within ten minutes.</p>
+</blockquote>
+<p>One failed login means little. The sequence is what makes it suspicious. SOC analysts write and tune rules like this.</p>
+<h3>Useful Windows event IDs</h3>
+<table>
+<thead>
+<tr>
+<th>Event ID</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4624</td>
+<td>Successful logon</td>
+</tr>
+<tr>
+<td>4625</td>
+<td>Failed logon</td>
+</tr>
+<tr>
+<td>4672</td>
+<td>Special privileges assigned to a new logon (an admin-level logon)</td>
+</tr>
+<tr>
+<td>4688</td>
+<td>A new process was created (only if process auditing is on)</td>
+</tr>
+</tbody>
+</table>
+<h3>Time matters</h3>
+<p>Logs from different systems are only useful together if their clocks agree. Systems usually sync time with a service called NTP, and many SOCs record all times in UTC.</p>
+<h3>Searching logs</h3>
+<p>In any SIEM, most searches filter by four things: time range, user, address and event type. Start narrow, then widen. A search for "failed logons for this user in the last hour" is far faster and clearer than a search for "everything about this user".</p>
+<h3>Tools to know</h3>
+<p>Commercial and free SIEM tools include Splunk, Microsoft Sentinel and the Elastic Stack. Wazuh and Security Onion are open source and good for practice in a home lab.</p>
+<h3>Privacy note</h3>
+<p>Logs can contain usernames, addresses and other personal data. Treat them as sensitive.</p>
+<h3>Real-world example</h3>
+<p>A SOC writes a rule: "ten failed logins to the same account within five minutes". In the first week it fires fifty times, and almost all of them come from one finance application whose users mistype a long password. The analysts do not delete the rule. They adjust it, for example by raising the threshold for that application and keeping it strict for admin accounts. Writing a rule is half the job. Tuning it is the other half.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Collecting logs but never writing rules or looking at them.</li>
+<li>Forgetting a log source, so an attack in that area leaves no trace.</li>
+<li>Mixing time zones across sources.</li>
+<li>Keeping logs for too short a time. Some attacks are only discovered weeks later.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Use the four-line <code>auth.log</code> sample from the forensics course, or make up your own.</li>
+<li>Write the correlation rule above in plain words, using three failed logins followed by a success.</li>
+<li>Check which lines of the log match your rule.</li>
+<li>Optional, for a home lab: install Wazuh in a virtual machine and look at the alerts it generates.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>A SIEM collects, searches and alerts on logs.</li>
+<li>A correlation rule looks for a pattern of events, not one event.</li>
+<li>Accurate time makes logs from different systems comparable.</li>
+</ul>
+</section>
+
+<section id="lesson-3">
+<h2>Lesson 3: Incident response steps and MITRE ATT&amp;CK intro</h2>
+<p>An incident is an event that harms, or threatens, the confidentiality, integrity or availability of a system or its data. Examples are ransomware, a stolen password used to log in, or a leaked database.</p>
+<figure class="course-figure" id="c5-l3">
+<h3>Lesson 3: The incident response cycle and ATT&amp;CK tactics</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 352" role="img" aria-label="Top: a four-phase incident response cycle: preparation, detection and analysis, containment and recovery, post-incident activity, then back to preparation. Bottom: the 14 MITRE ATT&amp;CK enterprise tactics in rough attack order, with Initial Access and Credential Access highlighted.">
+<rect class="box" x="60" y="20" width="240" height="56" rx="8"/><text class="t c" x="180" y="44">1. Preparation</text><text class="s c" x="180" y="62">plans, tools, training</text>
+<rect class="box" x="380" y="20" width="240" height="56" rx="8"/><text class="t c" x="500" y="44">2. Detection and analysis</text><text class="s c" x="500" y="62">confirm it, find the scope</text>
+<rect class="box-acc" x="380" y="130" width="240" height="56" rx="8"/><text class="t c" x="500" y="154">3. Containment and recovery</text><text class="s c" x="500" y="172">isolate, remove, restore</text>
+<rect class="box" x="60" y="130" width="240" height="56" rx="8"/><text class="t c" x="180" y="154">4. Post-incident activity</text><text class="s c" x="180" y="172">lessons learned</text>
+<line class="arr" x1="304" y1="48" x2="376" y2="48" marker-end="url(#ah)"/>
+<line class="arr" x1="500" y1="80" x2="500" y2="126" marker-end="url(#ah)"/>
+<line class="arr" x1="376" y1="158" x2="304" y2="158" marker-end="url(#ah)"/>
+<line class="arr" x1="180" y1="126" x2="180" y2="80" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="108">repeat after every incident</text>
+<text class="t" x="16" y="226">MITRE ATT&amp;CK tactics, in rough attack order</text>
+<rect class="box" x="16" y="238" width="88" height="40" rx="6"/><text class="xs c" x="60" y="262">Reconnaissance</text>
+<rect class="box" x="110" y="238" width="88" height="40" rx="6"/><text class="xs c" x="154" y="255">Resource</text><text class="xs c" x="154" y="269">Development</text>
+<rect class="box-acc" x="204" y="238" width="88" height="40" rx="6"/><text class="xs c" x="248" y="255">Initial</text><text class="xs c" x="248" y="269">Access</text>
+<rect class="box" x="298" y="238" width="88" height="40" rx="6"/><text class="xs c" x="342" y="262">Execution</text>
+<rect class="box" x="392" y="238" width="88" height="40" rx="6"/><text class="xs c" x="436" y="262">Persistence</text>
+<rect class="box" x="486" y="238" width="88" height="40" rx="6"/><text class="xs c" x="530" y="255">Privilege</text><text class="xs c" x="530" y="269">Escalation</text>
+<rect class="box" x="580" y="238" width="84" height="40" rx="6"/><text class="xs c" x="622" y="255">Defense</text><text class="xs c" x="622" y="269">Evasion</text>
+<rect class="box-acc" x="16" y="286" width="88" height="40" rx="6"/><text class="xs c" x="60" y="303">Credential</text><text class="xs c" x="60" y="317">Access</text>
+<rect class="box" x="110" y="286" width="88" height="40" rx="6"/><text class="xs c" x="154" y="310">Discovery</text>
+<rect class="box" x="204" y="286" width="88" height="40" rx="6"/><text class="xs c" x="248" y="303">Lateral</text><text class="xs c" x="248" y="317">Movement</text>
+<rect class="box" x="298" y="286" width="88" height="40" rx="6"/><text class="xs c" x="342" y="310">Collection</text>
+<rect class="box" x="392" y="286" width="88" height="40" rx="6"/><text class="xs c" x="436" y="303">Command</text><text class="xs c" x="436" y="317">and Control</text>
+<rect class="box" x="486" y="286" width="88" height="40" rx="6"/><text class="xs c" x="530" y="310">Exfiltration</text>
+<rect class="box" x="580" y="286" width="84" height="40" rx="6"/><text class="xs c" x="622" y="310">Impact</text>
+<text class="s" x="16" y="344">Highlighted: the two tactics used as examples in this lesson (phishing, brute force).</text>
+</svg></div>
+<figcaption>The cycle repeats after every incident. ATT&amp;CK tactics give a shared way to describe where an attacker is in the chain.</figcaption>
+</figure>
+<h3>The incident response cycle</h3>
+<p>NIST, a US standards body, describes four phases:</p>
+<ol>
+<li><strong>Preparation:</strong> plans, tools, training and contact lists ready before anything happens.</li>
+<li><strong>Detection and analysis:</strong> notice the incident, confirm it, and work out how big it is.</li>
+<li><strong>Containment, eradication and recovery:</strong> stop it spreading, remove the cause, and restore normal service.</li>
+<li><strong>Post-incident activity:</strong> hold a review, write down lessons, and improve.</li>
+</ol>
+<p>Other frameworks split the same work differently. The SANS model, for example, has six steps: preparation, identification, containment, eradication, recovery and lessons learned.</p>
+<h3>Example: malware on a laptop</h3>
+<ul>
+<li>Contain: disconnect the laptop from the network or isolate it with the EDR tool.</li>
+<li>Eradicate: remove the malware and reset any passwords that were used on that laptop.</li>
+<li>Recover: restore the laptop from a clean state and watch it closely.</li>
+<li>Learn: find how the malware got in and fix that gap.</li>
+</ul>
+<p>Order matters. Resetting passwords before the malware is gone can hand the new passwords to the attacker.</p>
+<h3>MITRE ATT&amp;CK</h3>
+<p>MITRE ATT&amp;CK is a free public knowledge base of how attackers behave, based on real incidents. It is organised in two levels:</p>
+<ul>
+<li>A <strong>tactic</strong> is the attacker's goal at a stage, such as getting in or stealing data.</li>
+<li>A <strong>technique</strong> is a specific way to reach that goal, and each has an ID such as T1110.</li>
+</ul>
+<p>The Enterprise matrix has 14 tactics: Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration and Impact.</p>
+<p>Examples:</p>
+<ul>
+<li>A phishing email is <strong>Initial Access</strong> (technique T1566, Phishing).</li>
+<li>Password guessing is <strong>Credential Access</strong> (technique T1110, Brute Force).</li>
+</ul>
+<p>SOC teams label alerts with ATT&amp;CK IDs, which helps them see which stage of an attack they are looking at and which techniques they cannot yet detect.</p>
+<h3>Real-world example</h3>
+<p>A SOC investigating a phishing incident labels what it finds. The email that delivered a malicious attachment is Initial Access. The program the attachment started is Execution. The new scheduled task that keeps it running after a reboot is Persistence. Laying the events out on the ATT&amp;CK tactics shows where the attacker is in the chain, and it tells the team what to look for next, such as signs of Credential Access or Lateral Movement.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Wiping a machine before saving evidence of what happened.</li>
+<li>Skipping the post-incident review, so the same gap is exploited again.</li>
+<li>Treating ATT&amp;CK as a checklist to memorise. It is a reference to look things up in.</li>
+<li>Communicating late. People who need to know about an incident, such as managers and system owners, should hear about it early.</li>
+</ul>
+<h3>Try it yourself</h3>
+<ol>
+<li>Open <code>attack.mitre.org</code> in your browser.</li>
+<li>Find the tactic "Credential Access" and open technique T1110 (Brute Force).</li>
+<li>Read its Detection and Mitigations sections.</li>
+<li>Match the SSH log from the forensics course to this technique, and write down which log lines support the match.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>Incident response follows phases: prepare, detect, contain and recover, then learn.</li>
+<li>Contain before you clean up.</li>
+<li>ATT&amp;CK gives analysts a shared vocabulary for attacker behaviour.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Course quiz</h2>
+<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
+<h3>Lesson 1 questions</h3>
+<p><strong>Q1.</strong> (Level 1) What does a SOC do?</p>
+<ul>
+<li>A) Builds websites for customers</li>
+<li>B) Monitors systems for threats and responds to them</li>
+<li>C) Sells security software</li>
+<li>D) Repairs broken printers</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> A SOC detects, investigates and responds to security events.</p></details>
+<p><strong>Q2.</strong> (Level 1) What is a false positive?</p>
+<ul>
+<li>A) A real attack that went unnoticed</li>
+<li>B) A confirmed breach</li>
+<li>C) An alert about activity that turns out to be harmless</li>
+<li>D) A password that is too short</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> The tool raised an alert, but nothing malicious was happening.</p></details>
+<p><strong>Q3.</strong> (Level 2) An alert shows user sam logging in from two different countries ten minutes apart. What is the best first step?</p>
+<ul>
+<li>A) Check the context, such as VPN use and recent activity, and escalate if it looks suspicious</li>
+<li>B) Close it as a false positive without checking</li>
+<li>C) Delete sam's account immediately</li>
+<li>D) Ignore it, because logins are normal</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> There are harmless explanations, such as a VPN, so you gather context before deciding. If the context does not fit, escalate.</p></details>
+<h3>Lesson 2 questions</h3>
+<p><strong>Q4.</strong> (Level 2) Which tool collects logs from many systems and raises alerts?</p>
+<ul>
+<li>A) A word processor</li>
+<li>B) A printer driver</li>
+<li>C) A spreadsheet</li>
+<li>D) A SIEM</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> A SIEM brings logs together, searches them and runs alert rules.</p></details>
+<p><strong>Q5.</strong> (Level 3) Which of these is a correlation rule?</p>
+<ul>
+<li>A) Delete all logs every night</li>
+<li>B) Five failed logins followed by a successful login from the same address within ten minutes</li>
+<li>C) Block every address in the world</li>
+<li>D) Turn the firewall off at weekends</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> A correlation rule links several events into a pattern. One failed login means little, but the sequence is suspicious.</p></details>
+<p><strong>Q6.</strong> (Level 3) Why does accurate time matter for logs?</p>
+<ul>
+<li>A) It makes the logs smaller</li>
+<li>B) It prevents hacking</li>
+<li>C) Events from different systems can be put in the right order</li>
+<li>D) It speeds up the network</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> If clocks disagree, you cannot tell which event happened first across systems.</p></details>
+<h3>Lesson 3 questions</h3>
+<p><strong>Q7.</strong> (Level 4) In the NIST model, which phase includes isolating an infected laptop?</p>
+<ul>
+<li>A) Containment, eradication and recovery</li>
+<li>B) Preparation</li>
+<li>C) Post-incident activity</li>
+<li>D) Detection only</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> Isolating the machine stops the spread, which is containment.</p></details>
+<p><strong>Q8.</strong> (Level 4) Which MITRE ATT&amp;CK tactic covers password guessing?</p>
+<ul>
+<li>A) Impact</li>
+<li>B) Reconnaissance</li>
+<li>C) Exfiltration</li>
+<li>D) Credential Access</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> Brute force (T1110) is a technique under Credential Access.</p></details>
+<p><strong>Q9.</strong> (Level 5) Malware is found on an employee's laptop. Which order of actions is best?</p>
+<ul>
+<li>A) Reset passwords first, then leave the laptop connected</li>
+<li>B) Isolate the laptop, remove the malware and reset credentials, restore and monitor, then write lessons learned</li>
+<li>C) Wipe the laptop, then ask what the malware was</li>
+<li>D) Tell nobody and keep working</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Contain first so the problem cannot spread, then clean up and recover, then learn from it. Resetting passwords while malware is still active can expose the new ones.</p></details>
+</section>

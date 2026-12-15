@@ -1,0 +1,13 @@
+{% set courses = {
+  'net': {'network-security': 'Network security'},
+  'web': {'web-pen-testing': 'Web pen testing', 'secure-web-development': 'Secure web development'},
+  'soc': {'soc-analyst': 'SOC analyst', 'digital-forensics': 'Digital forensics'}
+} %}
+
+{% macro course_links(path_key) %}
+<ul>
+  {% for slug, title in courses.get(path_key, {}).items() %}
+    <li><a href="{{ url_for('path', key=path_key, course=slug) }}">{{ title }}</a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}

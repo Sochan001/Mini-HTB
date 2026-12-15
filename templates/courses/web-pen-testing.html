@@ -1,0 +1,304 @@
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#lesson-1">Lesson 1: How HTTP works and using Burp Suite</a></li>
+  <li><a href="#lesson-2">Lesson 2: Injection attacks (SQL injection and XSS)</a></li>
+  <li><a href="#lesson-3">Lesson 3: Broken access control (IDOR)</a></li>
+  <li><a href="#quiz">Course quiz</a></li>
+</ol>
+
+<section id="overview">
+<h2>Overview</h2>
+<p>Penetration testing means testing a system, with the owner's permission, to find weaknesses before real attackers do. This course covers the basics of testing web applications. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p><strong>Important:</strong> only test applications you own or have written permission to test. Use your own project running on localhost, or a practice app such as OWASP Juice Shop or DVWA running on your own computer.</p>
+</section>
+
+<section id="lesson-1">
+<h2>Lesson 1: How HTTP works and using Burp Suite</h2>
+<p>Before you can test a web app, you need to know what the browser and the server say to each other. They talk in HTTP.</p>
+<figure class="course-figure" id="c2-l1">
+<h3>Lesson 1: Burp Suite between browser and app, and the anatomy of a request</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 228" role="img" aria-label="The browser talks to the web app through the Burp Suite proxy. Below, an HTTP request is split into method, path, headers and body.">
+<rect class="box" x="16" y="20" width="130" height="60" rx="8"/><text class="t c" x="81" y="46">Browser</text><text class="s c" x="81" y="64">sends requests</text>
+<rect class="box-acc" x="270" y="20" width="140" height="60" rx="8"/><text class="t c" x="340" y="46">Burp Suite</text><text class="s c" x="340" y="64">proxy 127.0.0.1:8080</text>
+<rect class="box" x="534" y="20" width="130" height="60" rx="8"/><text class="t c" x="599" y="46">Your web app</text><text class="s c" x="599" y="64">localhost:5000</text>
+<line class="arr" x1="150" y1="40" x2="266" y2="40" marker-end="url(#ah)"/><line class="arr" x1="266" y1="62" x2="150" y2="62" marker-end="url(#ah)"/>
+<line class="arr" x1="414" y1="40" x2="530" y2="40" marker-end="url(#ah)"/><line class="arr" x1="530" y1="62" x2="414" y2="62" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="106">In Burp you can pause, read, edit and resend each request</text>
+<text class="t" x="16" y="142">Anatomy of a request</text>
+<rect class="box" x="16" y="154" width="100" height="56" rx="8"/><text class="m c" x="66" y="178">POST</text><text class="s c" x="66" y="196">method</text>
+<rect class="box" x="124" y="154" width="120" height="56" rx="8"/><text class="m c" x="184" y="178">/login</text><text class="s c" x="184" y="196">path</text>
+<rect class="box" x="252" y="154" width="200" height="56" rx="8"/><text class="m c" x="352" y="178">Host, Cookie, ...</text><text class="s c" x="352" y="196">headers</text>
+<rect class="box" x="460" y="154" width="204" height="56" rx="8"/><text class="m c" x="562" y="178">user=sam&amp;pass=...</text><text class="s c" x="562" y="196">body</text>
+</svg></div>
+<figcaption>The proxy lets you see and change what the browser sends. Every part of a request can be edited.</figcaption>
+</figure>
+<h3>An HTTP request</h3>
+<pre><code class="language-text">POST /login HTTP/1.1
+Host: localhost:5000
+Cookie: session=abc123
+Content-Type: application/x-www-form-urlencoded
+
+username=sam&amp;password=secret
+</code></pre>
+<p>A request has four parts: the method (<code>POST</code>), the path (<code>/login</code>), headers (<code>Host</code>, <code>Cookie</code>, and so on), and an optional body (the form data). <code>GET</code> asks for data. <code>POST</code> sends data to the server. Data sent with <code>GET</code> shows up in the URL, which is why passwords should never travel that way.</p>
+<h3>An HTTP response</h3>
+<p>The server answers with a status code and a body. The codes you will see most:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>301, 302</td>
+<td>Redirect to another URL</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Not logged in</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Logged in, but not allowed</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Server error</td>
+</tr>
+</tbody>
+</table>
+<p>A 500 error during testing is worth noting. It often means your input broke something the developer did not expect.</p>
+<h3>Cookies</h3>
+<p>A cookie is a small piece of data the server asks the browser to store, using a <code>Set-Cookie</code> header. The browser sends it back on every later request. Websites use cookies to remember who is logged in. HTTPS is the same HTTP wrapped in encryption.</p>
+<h3>Burp Suite</h3>
+<p>Burp Suite is a tool that sits between your browser and a website. The free Community Edition is enough for this course. Its proxy listens on <code>127.0.0.1:8080</code>. You can pause a request, read it, change it, and send it on. The Repeater tab lets you edit a request and send it again as many times as you like. The easiest way to start is Burp's built-in browser, which is already set up to use the proxy.</p>
+<h3>Real-world example</h3>
+<p>A shop should calculate prices from its own product database. Hidden form fields are still user input.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Forgetting to switch the proxy off in your browser afterwards, and then wondering why the internet "stopped working".</li>
+<li>Testing sites outside your permission. Check that every address you test belongs to your lab or your own project.</li>
+<li>Not saving evidence. Take a screenshot or save the request, because you will need it for your report.</li>
+</ul>
+<h3>Why this matters</h3>
+<p>Everything the browser sends can be changed by the user. Hidden form fields, dropdown choices and JavaScript checks do not protect anything, because a tester (or an attacker) can edit the request after the browser has checked it.</p>
+<h3>Try it yourself</h3>
+<ol>
+<li>Run your own Flask app on localhost.</li>
+<li>Open Burp's built-in browser and log in to your app.</li>
+<li>Find the <code>POST /login</code> request in the Proxy history. Identify the method, headers, cookie and body.</li>
+<li>Look at the response and its status code.</li>
+<li>Send the request to Repeater and resend it once.</li>
+</ol>
+<h3>Key takeaways</h3>
+<ul>
+<li>HTTP is a request and a response. Both are plain text.</li>
+<li>Cookies keep you logged in.</li>
+<li>Burp Suite lets you see and edit the traffic.</li>
+<li>Never trust anything that comes from the browser.</li>
+</ul>
+</section>
+
+<section id="lesson-2">
+<h2>Lesson 2: Injection attacks (SQL injection and XSS)</h2>
+<p>Injection happens when an application treats user input as code or as a command instead of as plain data.</p>
+<figure class="course-figure" id="c2-l2">
+<h3>Lesson 2: SQL injection and stored XSS</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 316" role="img" aria-label="Bound parameters keep user input separate from SQL. Escaping comments keeps them as text in the browser.">
+<text class="t" x="16" y="22">Parameterised query</text>
+<rect class="box" x="16" y="42" width="285" height="58" rx="8"/><text class="m c" x="158" y="77">Username parameter</text>
+<line class="arr" x1="308" y1="70" x2="357" y2="70" marker-end="url(#ah)"/>
+<rect class="box-ok" x="365" y="42" width="298" height="58" rx="8"/><text class="t c" x="514" y="77">Fixed SQL statement</text>
+<text class="s" x="16" y="145">Bind the username separately; verify the password hash in the application.</text>
+<text class="t" x="16" y="204">Stored XSS</text>
+<rect class="box" x="16" y="216" width="190" height="56" rx="8"/><text class="t c" x="111" y="240">Attacker</text><text class="s c" x="111" y="258">posts a comment</text>
+<rect class="box" x="250" y="216" width="170" height="56" rx="8"/><text class="t c" x="335" y="240">Database</text><text class="s c" x="335" y="258">stores it as is</text>
+<rect class="box-bad" x="464" y="216" width="200" height="56" rx="8"/><text class="t c" x="564" y="240">Other user&rsquo;s browser</text><text class="s c" x="564" y="258">runs the script</text>
+<line class="arr" x1="210" y1="244" x2="246" y2="244" marker-end="url(#ah)"/><line class="arr" x1="424" y1="244" x2="460" y2="244" marker-end="url(#ah)"/>
+<text class="s c" x="340" y="300">Encoding the output turns the script into harmless text.</text>
+</svg></div>
+<figcaption>Bind SQL parameters and escape text where it is rendered.</figcaption>
+</figure>
+<h3>SQL injection</h3>
+<p>Building SQL by joining user input into the statement can change which records the query selects.</p>
+<p>The fix is a parameterised query. The database receives the SQL and the data separately, so input can never change the structure of the query:</p>
+<pre><code class="language-python">cursor.execute(&quot;SELECT * FROM users WHERE username = %s&quot;, (username,))
+</code></pre>
+<p>Then check the password with a hash function in Python, not inside the SQL string.</p>
+<h3>Cross-site scripting (XSS)</h3>
+<p>XSS means an attacker's script runs in someone else's browser. There are two common kinds:</p>
+<ul>
+<li><strong>Reflected XSS:</strong> the input comes from the request (for example, a search box) and is shown straight back in the page.</li>
+<li><strong>Stored XSS:</strong> the input is saved, for example in a comment, and shown to every visitor later.</li>
+</ul>
+<p>Review each template that displays user-supplied text. Enable auto-escaping and use the correct output encoding for its context.</p>
+<p>XSS lets an attacker act as the victim on that site, and it can steal session cookies that are not marked <code>HttpOnly</code>.</p>
+<p>The fixes:</p>
+<ul>
+<li>Encode output. Jinja2 does this automatically for <code>.html</code> templates. Do not mark user input with <code>|safe</code>.</li>
+<li>Validate input on the server.</li>
+<li>Add a Content-Security-Policy header.</li>
+<li>Set session cookies as <code>HttpOnly</code>.</li>
+</ul>
+<h3>Real-world example</h3>
+<p>SQL injection has been behind data breaches for more than twenty years, and it is still found in new applications. Stored XSS has a famous history too. In 2005 a user on MySpace posted a small script in his profile that copied itself onto the profile of anyone who viewed it. Within about a day it had spread to over a million profiles, and the site had to shut down to clean up. The "Samy worm" did nothing worse than add friends, but it showed how fast stored XSS spreads.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Building SQL with string joins or f-strings "just this once".</li>
+<li>Trying to block bad words such as <code>DROP</code> or <code>SELECT</code>. Attackers find ways around word lists. Parameterised queries remove the problem at its root.</li>
+<li>Fixing the login form and forgetting the search box, the comment form and the URL parameters. Test every place that accepts input.</li>
+<li>Turning off auto-escaping, or using <code>|safe</code>, to make a page "look right".</li>
+</ul>
+<h3>Try it yourself</h3>
+<p>Review a database lookup and a template in your project. Identify where the lookup binds its parameter and where Jinja escapes text. Add a regression test that checks a name such as O’Connor is handled as ordinary data.</p>
+<h3>Key takeaways</h3>
+<ul>
+<li>Injection comes from mixing data with code.</li>
+<li>Parameterised queries stop SQL injection.</li>
+<li>Output encoding stops most XSS.</li>
+<li>Always retest after a fix.</li>
+</ul>
+</section>
+
+<section id="lesson-3">
+<h2>Lesson 3: Broken access control (IDOR)</h2>
+<p>Authentication answers "who are you?" Authorisation answers "what are you allowed to do?" Broken access control means the application lets users see or do things they should not. It is the number one risk in the OWASP Top 10 2025 list.</p>
+<figure class="course-figure" id="c2-l3">
+<h3>Lesson 3: IDOR, with and without an ownership check</h3>
+<div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 266" role="img" aria-label="Two lanes. Without a check, user A asks for results 13 and the server returns user B's data. With a check, the server sees the owner is B and returns 403 Forbidden.">
+<text class="s" x="16" y="22">Without an ownership check</text>
+<rect class="box" x="16" y="34" width="100" height="52" rx="8"/><text class="t c" x="66" y="65">User A</text>
+<rect class="box" x="190" y="34" width="150" height="52" rx="8"/><text class="m c" x="265" y="65">GET /results/13</text>
+<rect class="box" x="414" y="34" width="100" height="52" rx="8"/><text class="t c" x="464" y="65">Server</text>
+<rect class="box-bad" x="568" y="34" width="96" height="52" rx="8"/><text class="t c" x="616" y="56">B&rsquo;s data</text><text class="s c" x="616" y="74">leaked</text>
+<line class="arr" x1="120" y1="60" x2="186" y2="60" marker-end="url(#ah)"/><line class="arr" x1="344" y1="60" x2="410" y2="60" marker-end="url(#ah)"/><line class="arr" x1="518" y1="60" x2="564" y2="60" marker-end="url(#ah)"/>
+<text class="s" x="16" y="120">With an ownership check</text>
+<rect class="box" x="16" y="132" width="100" height="52" rx="8"/><text class="t c" x="66" y="163">User A</text>
+<rect class="box" x="190" y="132" width="150" height="52" rx="8"/><text class="m c" x="265" y="163">GET /results/13</text>
+<rect class="box-acc" x="414" y="132" width="100" height="52" rx="8"/><text class="t c" x="464" y="154">Server</text><text class="s c" x="464" y="172">owner is B</text>
+<rect class="box-ok" x="568" y="132" width="96" height="52" rx="8"/><text class="t c" x="616" y="154">403</text><text class="s c" x="616" y="172">Forbidden</text>
+<line class="arr" x1="120" y1="158" x2="186" y2="158" marker-end="url(#ah)"/><line class="arr" x1="344" y1="158" x2="410" y2="158" marker-end="url(#ah)"/><line class="arr" x1="518" y1="158" x2="564" y2="158" marker-end="url(#ah)"/>
+<rect class="box-acc" x="16" y="208" width="648" height="44" rx="8"/><text class="t c" x="340" y="235">On every request the server asks: does this user own this record?</text>
+</svg></div>
+<figcaption>The fix is one server-side check. Hiding links or using longer IDs does not replace it.</figcaption>
+</figure>
+<h3>IDOR</h3>
+<p>IDOR stands for insecure direct object reference. It occurs when a record identifier is accepted without checking ownership or permissions.</p>
+<h3>Review the permission rule</h3>
+<p>Draw a small table of learner, owner and admin roles. For each role, mark which records it may read or update.</p>
+<h3>The fix</h3>
+<p>The server must check on every request. For each object, ask: does this user own it, or have the right role?</p>
+<pre><code class="language-python">result = get_result(result_id)
+if result.user_id != current_user.id and not current_user.is_admin:
+    abort(403)
+</code></pre>
+<p>Hiding links in the menu is not a fix. Random-looking IDs help a little but are not a fix either. Use a role check on every admin route, for example with a decorator.</p>
+<h3>Real-world example</h3>
+<p>An invoice belongs to one customer. Fetching it by ID must include an ownership check before any invoice fields are returned.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li>Checking that the user is logged in, but not that the record belongs to them.</li>
+<li>Protecting the page but forgetting the API route that returns the same data.</li>
+<li>Testing only as an admin, which hides every access control problem.</li>
+<li>Assuming that a hard-to-guess ID means the check is not needed.</li>
+</ul>
+<h3>Try it yourself</h3>
+<p>Write unit tests for the permission rule using two fictional owner IDs. Check that owners can read their records and that a different learner receives a denial.</p>
+<h3>Key takeaways</h3>
+<ul>
+<li>Authorisation must be checked on the server, on every request.</li>
+<li>IDOR means changing an ID shows someone else's data.</li>
+<li>Hidden links are not protection.</li>
+<li>Test with two accounts and retest after the fix.</li>
+</ul>
+</section>
+
+<section id="quiz">
+<h2>Course quiz</h2>
+<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
+<h3>Lesson 1 questions</h3>
+<p><strong>Q1.</strong> (Level 1) Which HTTP method is normally used to submit a login form?</p>
+<ul>
+<li>A) GET</li>
+<li>B) POST</li>
+<li>C) DELETE</li>
+<li>D) HEAD</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> POST sends data in the request body, which keeps it out of the URL.</p></details>
+<p><strong>Q2.</strong> (Level 1) What does the status code 404 mean?</p>
+<ul>
+<li>A) Server error</li>
+<li>B) Login successful</li>
+<li>C) Not found</li>
+<li>D) Redirect</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> 404 means the server cannot find the requested page or resource.</p></details>
+<p><strong>Q3.</strong> (Level 2) What is Burp Suite's proxy used for?</p>
+<ul>
+<li>A) Intercepting and editing traffic between the browser and the app</li>
+<li>B) Encrypting files</li>
+<li>C) Scanning ports on a router</li>
+<li>D) Hashing passwords</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> The proxy sits between the browser and the site so you can read and change requests.</p></details>
+<h3>Lesson 2 questions</h3>
+<p><strong>Q4.</strong> (Level 2) What causes SQL injection?</p>
+<ul>
+<li>A) A slow database</li>
+<li>B) Using HTTPS</li>
+<li>C) Too many users</li>
+<li>D) User input being joined directly into an SQL query</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> When input becomes part of the SQL text, it can change the meaning of the query.</p></details>
+<p><strong>Q5.</strong> (Level 3) Which combination protects against both SQL injection and XSS?</p>
+<ul>
+<li>A) Hiding the login page and shortening URLs</li>
+<li>B) Parameterised queries and output encoding</li>
+<li>C) Using a longer database password</li>
+<li>D) Disabling cookies</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Parameterised queries keep input out of SQL. Output encoding keeps input from being treated as HTML or script.</p></details>
+<p><strong>Q6.</strong> (Level 3) What happens in a stored XSS attack?</p>
+<ul>
+<li>A) The database is deleted</li>
+<li>B) The attacker's own browser crashes</li>
+<li>C) The attacker's script is saved and runs in other users' browsers when they view the page</li>
+<li>D) The server's firewall is turned off</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>C.</strong> Stored XSS saves the malicious input, for example in a comment, and delivers it to every visitor.</p></details>
+<h3>Lesson 3 questions</h3>
+<p><strong>Q7.</strong> (Level 4) What is an IDOR bug?</p>
+<ul>
+<li>A) Changing an ID in a request shows another user's data, because the server never checks ownership</li>
+<li>B) A password that is too short</li>
+<li>C) A database that is down</li>
+<li>D) An expired HTTPS certificate</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>A.</strong> IDOR means the app trusts an ID from the request and skips the ownership check.</p></details>
+<p><strong>Q8.</strong> (Level 4) A normal user types <code>/admin</code> into the browser and the admin page loads, although no menu link points to it. What is the problem?</p>
+<ul>
+<li>A) The browser cache is full</li>
+<li>B) The page is too large</li>
+<li>C) The URL is too short</li>
+<li>D) The server does not check the user's role, so hiding the link protects nothing</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>D.</strong> This is forced browsing. Every admin route needs a server-side role check.</p></details>
+<p><strong>Q9.</strong> (Level 5) You added an ownership check to fix an IDOR bug. What should you do next?</p>
+<ul>
+<li>A) Assume it is fixed and move on</li>
+<li>B) Repeat the same test steps to confirm the request is now blocked</li>
+<li>C) Delete the test accounts and stop testing</li>
+<li>D) Publish the app straight away</li>
+</ul>
+<details><summary>Check answer</summary><p><strong>B.</strong> Retesting proves the fix works. Many fixes fail or can be bypassed, so you confirm with the same steps that found the bug.</p></details>
+</section>
