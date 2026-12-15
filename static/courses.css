@@ -1,0 +1,35 @@
+.course-reading { max-width: 78ch; }
+.course-reading section { margin-block: 2rem; }
+.course-reading h3 { margin-top: 1.5rem; }
+.course-reading table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.course-reading :is(th, td) { padding: .45rem .7rem; text-align: left; border: 1px solid var(--line); }
+.course-reading pre { overflow-x: auto; }
+.course-reading details { margin-block: .75rem 1.5rem; }
+.course-reading summary { cursor: pointer; color: var(--accent); }
+.course-figure { margin: 1.5rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; }
+.course-figure { --surface: var(--panel); --surface2: var(--field); --bad: #ff8295; --warn: #f5b942; --ok: #3ddc97; }
+.course-figure .drawing { overflow-x: auto; }
+.course-figure svg { display: block; width: 100%; min-width: 36rem; height: auto; }
+.course-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.course-figure .box{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.course-figure .box-acc{fill:color-mix(in srgb,var(--accent) 16%,var(--surface));stroke:var(--accent);stroke-width:1}
+.course-figure .box-bad{fill:color-mix(in srgb,var(--bad) 16%,var(--surface));stroke:var(--bad);stroke-width:1}
+.course-figure .box-ok{fill:color-mix(in srgb,var(--ok) 16%,var(--surface));stroke:var(--ok);stroke-width:1}
+.course-figure .box-warn{fill:color-mix(in srgb,var(--warn) 16%,var(--surface));stroke:var(--warn);stroke-width:1}
+.course-figure .t{font:600 14px Inter,system-ui,sans-serif;fill:var(--text)}
+.course-figure .tt{font:600 13px Inter,system-ui,sans-serif;fill:var(--text)}
+.course-figure .s{font:400 12px Inter,system-ui,sans-serif;fill:var(--muted)}
+.course-figure .xs{font:600 10.5px Inter,system-ui,sans-serif;fill:var(--text)}
+.course-figure .m{font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--text)}
+.course-figure .mm{font:400 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted)}
+.course-figure .c{text-anchor:middle}
+.course-figure .e{text-anchor:end}
+.course-figure .arr{fill:none;stroke:var(--muted);stroke-width:1.5}
+.course-figure .arrA{stroke:var(--accent)}
+.course-figure .life{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.course-figure .axis{stroke:var(--line);stroke-width:2}
+.course-figure .dot{fill:var(--surface2);stroke:var(--muted);stroke-width:1.5}
+.course-figure .dot-warn{fill:var(--warn);stroke:var(--warn)}
+.course-figure .dim{fill:var(--bad);text-decoration:line-through}
+.course-reading .mkp{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.course-reading .mkA{stroke:var(--accent)}
