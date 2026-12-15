@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Challenges{% endblock %}
+
+{% block content %}
+<h1>Challenges</h1>
+<form class="filter" method="get" action="{{ url_for('challenges') }}">
+  <label>Search by title
+    <input type="search" name="q" value="{{ query }}">
+  </label>
+  <label>Learning path
+    <select name="category">
+      <option value="">All paths</option>
+      {% for key, path in paths.items() %}
+        <option value="{{ key }}"{% if key == category %} selected{% endif %}>{{ path[0] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Filter</button>
+</form>
+{{ rows(matches) }}
+{% endblock %}
