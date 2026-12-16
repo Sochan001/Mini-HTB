@@ -1,0 +1,11 @@
+{% if correct %}
+  <strong class="correct">Correct answer</strong>
+  <p>{{ question.explanation }}</p>
+{% else %}
+  <strong class="incorrect">Incorrect answer</strong>
+  <details class="solution">
+    <summary>Check answer</summary>
+    <strong>{{ question.options[question.answer] }}</strong>
+    <p>{{ question.explanation }}</p>
+  </details>
+{% endif %}

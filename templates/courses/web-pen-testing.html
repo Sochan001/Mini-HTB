@@ -1,19 +1,12 @@
-<ol>
-  <li><a href="#overview">Overview</a></li>
-  <li><a href="#lesson-1">Lesson 1: How HTTP works and using Burp Suite</a></li>
-  <li><a href="#lesson-2">Lesson 2: Injection attacks (SQL injection and XSS)</a></li>
-  <li><a href="#lesson-3">Lesson 3: Broken access control (IDOR)</a></li>
-  <li><a href="#quiz">Course quiz</a></li>
-</ol>
-
 <section id="overview">
 <h2>Overview</h2>
-<p>Penetration testing means testing a system, with the owner's permission, to find weaknesses before real attackers do. This course covers the basics of testing web applications. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p>Penetration testing means testing a system, with the owner's permission, to find weaknesses before real attackers do. This course covers the basics of testing web applications. Each of the three lessons ends with a four-question quiz.</p>
 <p><strong>Important:</strong> only test applications you own or have written permission to test. Use your own project running on localhost, or a practice app such as OWASP Juice Shop or DVWA running on your own computer.</p>
 </section>
 
-<section id="lesson-1">
-<h2>Lesson 1: How HTTP works and using Burp Suite</h2>
+<details id="lesson-1" class="lesson">
+<summary><span>Lesson 1</span>How HTTP works and using Burp Suite</summary>
+<div class="lesson-content">
 <p>Before you can test a web app, you need to know what the browser and the server say to each other. They talk in HTTP.</p>
 <figure class="course-figure" id="c2-l1">
 <h3>Lesson 1: Burp Suite between browser and app, and the anatomy of a request</h3>
@@ -107,10 +100,13 @@ username=sam&amp;password=secret
 <li>Burp Suite lets you see and edit the traffic.</li>
 <li>Never trust anything that comes from the browser.</li>
 </ul>
-</section>
+{{ quiz('quiz-1', 'Lesson 1 quiz') }}
+</div>
+</details>
 
-<section id="lesson-2">
-<h2>Lesson 2: Injection attacks (SQL injection and XSS)</h2>
+<details id="lesson-2" class="lesson">
+<summary><span>Lesson 2</span>Injection attacks (SQL injection and XSS)</summary>
+<div class="lesson-content">
 <p>Injection happens when an application treats user input as code or as a command instead of as plain data.</p>
 <figure class="course-figure" id="c2-l2">
 <h3>Lesson 2: SQL injection and stored XSS</h3>
@@ -168,10 +164,13 @@ username=sam&amp;password=secret
 <li>Output encoding stops most XSS.</li>
 <li>Always retest after a fix.</li>
 </ul>
-</section>
+{{ quiz('quiz-2', 'Lesson 2 quiz') }}
+</div>
+</details>
 
-<section id="lesson-3">
-<h2>Lesson 3: Broken access control (IDOR)</h2>
+<details id="lesson-3" class="lesson">
+<summary><span>Lesson 3</span>Broken access control (IDOR)</summary>
+<div class="lesson-content">
 <p>Authentication answers "who are you?" Authorisation answers "what are you allowed to do?" Broken access control means the application lets users see or do things they should not. It is the number one risk in the OWASP Top 10 2025 list.</p>
 <figure class="course-figure" id="c2-l3">
 <h3>Lesson 3: IDOR, with and without an ownership check</h3>
@@ -221,84 +220,6 @@ if result.user_id != current_user.id and not current_user.is_admin:
 <li>Hidden links are not protection.</li>
 <li>Test with two accounts and retest after the fix.</li>
 </ul>
-</section>
-
-<section id="quiz">
-<h2>Course quiz</h2>
-<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
-<h3>Lesson 1 questions</h3>
-<p><strong>Q1.</strong> (Level 1) Which HTTP method is normally used to submit a login form?</p>
-<ul>
-<li>A) GET</li>
-<li>B) POST</li>
-<li>C) DELETE</li>
-<li>D) HEAD</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> POST sends data in the request body, which keeps it out of the URL.</p></details>
-<p><strong>Q2.</strong> (Level 1) What does the status code 404 mean?</p>
-<ul>
-<li>A) Server error</li>
-<li>B) Login successful</li>
-<li>C) Not found</li>
-<li>D) Redirect</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> 404 means the server cannot find the requested page or resource.</p></details>
-<p><strong>Q3.</strong> (Level 2) What is Burp Suite's proxy used for?</p>
-<ul>
-<li>A) Intercepting and editing traffic between the browser and the app</li>
-<li>B) Encrypting files</li>
-<li>C) Scanning ports on a router</li>
-<li>D) Hashing passwords</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> The proxy sits between the browser and the site so you can read and change requests.</p></details>
-<h3>Lesson 2 questions</h3>
-<p><strong>Q4.</strong> (Level 2) What causes SQL injection?</p>
-<ul>
-<li>A) A slow database</li>
-<li>B) Using HTTPS</li>
-<li>C) Too many users</li>
-<li>D) User input being joined directly into an SQL query</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> When input becomes part of the SQL text, it can change the meaning of the query.</p></details>
-<p><strong>Q5.</strong> (Level 3) Which combination protects against both SQL injection and XSS?</p>
-<ul>
-<li>A) Hiding the login page and shortening URLs</li>
-<li>B) Parameterised queries and output encoding</li>
-<li>C) Using a longer database password</li>
-<li>D) Disabling cookies</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Parameterised queries keep input out of SQL. Output encoding keeps input from being treated as HTML or script.</p></details>
-<p><strong>Q6.</strong> (Level 3) What happens in a stored XSS attack?</p>
-<ul>
-<li>A) The database is deleted</li>
-<li>B) The attacker's own browser crashes</li>
-<li>C) The attacker's script is saved and runs in other users' browsers when they view the page</li>
-<li>D) The server's firewall is turned off</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> Stored XSS saves the malicious input, for example in a comment, and delivers it to every visitor.</p></details>
-<h3>Lesson 3 questions</h3>
-<p><strong>Q7.</strong> (Level 4) What is an IDOR bug?</p>
-<ul>
-<li>A) Changing an ID in a request shows another user's data, because the server never checks ownership</li>
-<li>B) A password that is too short</li>
-<li>C) A database that is down</li>
-<li>D) An expired HTTPS certificate</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> IDOR means the app trusts an ID from the request and skips the ownership check.</p></details>
-<p><strong>Q8.</strong> (Level 4) A normal user types <code>/admin</code> into the browser and the admin page loads, although no menu link points to it. What is the problem?</p>
-<ul>
-<li>A) The browser cache is full</li>
-<li>B) The page is too large</li>
-<li>C) The URL is too short</li>
-<li>D) The server does not check the user's role, so hiding the link protects nothing</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> This is forced browsing. Every admin route needs a server-side role check.</p></details>
-<p><strong>Q9.</strong> (Level 5) You added an ownership check to fix an IDOR bug. What should you do next?</p>
-<ul>
-<li>A) Assume it is fixed and move on</li>
-<li>B) Repeat the same test steps to confirm the request is now blocked</li>
-<li>C) Delete the test accounts and stop testing</li>
-<li>D) Publish the app straight away</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Retesting proves the fix works. Many fixes fail or can be bypassed, so you confirm with the same steps that found the bug.</p></details>
-</section>
+{{ quiz('quiz-3', 'Lesson 3 quiz') }}
+</div>
+</details>

@@ -1,18 +1,11 @@
-<ol>
-  <li><a href="#overview">Overview</a></li>
-  <li><a href="#lesson-1">Lesson 1: OWASP Top 10 overview</a></li>
-  <li><a href="#lesson-2">Lesson 2: Passwords, hashing and sessions</a></li>
-  <li><a href="#lesson-3">Lesson 3: Input validation, security headers and HTTPS</a></li>
-  <li><a href="#quiz">Course quiz</a></li>
-</ol>
-
 <section id="overview">
 <h2>Overview</h2>
-<p>Course 2 showed how web apps get attacked. This course covers how to build them so those attacks fail. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p>Course 2 showed how web apps get attacked. This course covers how to build them so those attacks fail. Each of the three lessons ends with a four-question quiz.</p>
 </section>
 
-<section id="lesson-1">
-<h2>Lesson 1: OWASP Top 10 overview</h2>
+<details id="lesson-1" class="lesson">
+<summary><span>Lesson 1</span>OWASP Top 10 overview</summary>
+<div class="lesson-content">
 <p>OWASP (the Open Worldwide Application Security Project) is a non-profit that publishes free security guides. Its best-known document is the OWASP Top 10, a list of the biggest risks to web applications. It is updated every few years from real vulnerability data. The latest edition is from 2025.</p>
 <p>The list is for awareness. It is not a full testing checklist, but it is a good map of where to look first.</p>
 <figure class="course-figure" id="c3-l1">
@@ -126,10 +119,13 @@ thinking     input,      configure safely,
 <li>Broken Access Control is number one in the 2025 edition.</li>
 <li>Security covers design, code and running the app, not just code.</li>
 </ul>
-</section>
+{{ quiz('quiz-1', 'Lesson 1 quiz') }}
+</div>
+</details>
 
-<section id="lesson-2">
-<h2>Lesson 2: Passwords, hashing and sessions</h2>
+<details id="lesson-2" class="lesson">
+<summary><span>Lesson 2</span>Passwords, hashing and sessions</summary>
+<div class="lesson-content">
 <figure class="course-figure" id="c3-l2">
 <h3>Lesson 2: Storing passwords and logging in</h3>
 <div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 228" role="img" aria-label="Register: password, add salt, slow hash, store hash and salt. Log in: typed password, hash again with the stored salt, compare with the stored hash, then create a session if they match.">
@@ -223,10 +219,13 @@ app.config[&quot;SESSION_COOKIE_SAMESITE&quot;] = &quot;Lax&quot;
 <li>Protect session cookies with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code>.</li>
 <li>Use the same error message for every failed login, and limit attempts.</li>
 </ul>
-</section>
+{{ quiz('quiz-2', 'Lesson 2 quiz') }}
+</div>
+</details>
 
-<section id="lesson-3">
-<h2>Lesson 3: Input validation, security headers and HTTPS</h2>
+<details id="lesson-3" class="lesson">
+<summary><span>Lesson 3</span>Input validation, security headers and HTTPS</summary>
+<div class="lesson-content">
 <figure class="course-figure" id="c3-l3">
 <h3>Lesson 3: Layers of defence for every request</h3>
 <div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 204" role="img" aria-label="A request passes through four layers: validate input, parameterised query, encode output and security headers. HTTPS encrypts the whole trip.">
@@ -321,84 +320,6 @@ def add_headers(resp):
 <li>Security headers add cheap protection.</li>
 <li>Use HTTPS for any real site.</li>
 </ul>
-</section>
-
-<section id="quiz">
-<h2>Course quiz</h2>
-<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
-<h3>Lesson 1 questions</h3>
-<p><strong>Q1.</strong> (Level 1) What does the OWASP Top 10 list?</p>
-<ul>
-<li>A) The ten fastest web frameworks</li>
-<li>B) The ten most popular websites</li>
-<li>C) The most critical risks to web applications</li>
-<li>D) Ten free hacking tools</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> It is an awareness document that groups the biggest web application security risks.</p></details>
-<p><strong>Q2.</strong> (Level 1) Which category is number one in the OWASP Top 10 2025 list?</p>
-<ul>
-<li>A) Injection</li>
-<li>B) Broken Access Control</li>
-<li>C) Cryptographic Failures</li>
-<li>D) Insecure Design</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Broken Access Control stays at the top of the 2025 edition.</p></details>
-<p><strong>Q3.</strong> (Level 2) Which OWASP category covers SQL injection and XSS?</p>
-<ul>
-<li>A) Injection</li>
-<li>B) Cryptographic Failures</li>
-<li>C) Security Misconfiguration</li>
-<li>D) Logging and Alerting Failures</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> Both attacks treat user input as code, which is what the Injection category describes.</p></details>
-<h3>Lesson 2 questions</h3>
-<p><strong>Q4.</strong> (Level 2) How should a website store user passwords?</p>
-<ul>
-<li>A) In plain text</li>
-<li>B) Encrypted with a key stored next to them</li>
-<li>C) In a cookie</li>
-<li>D) As salted hashes made with a slow algorithm</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> Salted, slow hashes cannot be reversed, and the salt makes every hash different, so a stolen database does not reveal the passwords directly.</p></details>
-<p><strong>Q5.</strong> (Level 3) Which cookie flag stops JavaScript from reading the cookie?</p>
-<ul>
-<li>A) Secure</li>
-<li>B) SameSite</li>
-<li>C) HttpOnly</li>
-<li>D) Path</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> <code>HttpOnly</code> hides the cookie from scripts, which limits what an XSS bug can steal.</p></details>
-<p><strong>Q6.</strong> (Level 3) Your login page shows "Username found, but the password is wrong" for a real username and "Username not found" for a fake one. What is the problem?</p>
-<ul>
-<li>A) It is fine, because it helps users</li>
-<li>B) It makes the page slower</li>
-<li>C) It lets attackers discover which usernames exist</li>
-<li>D) It breaks the session cookie</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> Different messages allow username enumeration. Use one message for every failure: "Invalid username or password".</p></details>
-<h3>Lesson 3 questions</h3>
-<p><strong>Q7.</strong> (Level 4) Why is client-side validation alone not enough?</p>
-<ul>
-<li>A) It can be bypassed, so the server must validate too</li>
-<li>B) Browsers cannot validate text</li>
-<li>C) It makes pages load slower</li>
-<li>D) It only works on mobile</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> A user can remove or edit browser checks, or send requests directly, so the server must check everything.</p></details>
-<p><strong>Q8.</strong> (Level 4) Which header tells browsers to use HTTPS only for your site in the future?</p>
-<ul>
-<li>A) X-Frame-Options</li>
-<li>B) Referrer-Policy</li>
-<li>C) Content-Type</li>
-<li>D) Strict-Transport-Security</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> HSTS (<code>Strict-Transport-Security</code>) makes browsers refuse plain HTTP for your site.</p></details>
-<p><strong>Q9.</strong> (Level 5) A profile picture upload accepts any file, saves it with the original file name inside the public static folder, and has no size limit. Which set of fixes is best?</p>
-<ul>
-<li>A) Ask users nicely to upload images only</li>
-<li>B) Check the file type and size, rename the file, and store it where it cannot be run as code</li>
-<li>C) Only change the upload button colour</li>
-<li>D) Add a <code>required</code> attribute to the form field</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Server-side type and size checks, renaming, and safe storage together close the usual file upload attacks. Browser attributes and polite requests do nothing against a crafted request.</p></details>
-</section>
+{{ quiz('quiz-3', 'Lesson 3 quiz') }}
+</div>
+</details>

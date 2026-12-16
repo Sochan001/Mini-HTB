@@ -1,0 +1,26 @@
+{% macro quiz(id, title) %}
+<details class="quiz-panel" id="{{ id }}">
+  <summary><span>{{ title }}</span><small>{{ quizzes[id]|length }} questions</small></summary>
+  <noscript>Enable JavaScript to take this quiz.</noscript>
+  <div class="quiz-body" hidden>
+    {% for question in quizzes[id] %}
+      <form method="post" action="{{ url_for('grade_answer', slug=slug, quiz_id=id, number=loop.index) }}" {% if not loop.first %}hidden{% endif %}>
+        {{ token() }}
+        <div class="between">
+          <small>Question {{ loop.index }} of {{ loop.length }}</small>
+          <span class="tag">{{ question.level }}</span>
+        </div>
+        <fieldset>
+          <legend tabindex="-1">{{ question.prompt }}</legend>
+          {% for option in question.options %}
+            <label class="option"><input type="radio" name="choice" value="{{ loop.index0 }}" required>{{ option }}</label>
+          {% endfor %}
+        </fieldset>
+        <div class="feedback" role="status" tabindex="-1"></div>
+        <button type="submit">Submit answer</button>
+        {% if not loop.last %}<button type="button" class="next" hidden>Next question</button>{% endif %}
+      </form>
+    {% endfor %}
+  </div>
+</details>
+{% endmacro %}

@@ -1,18 +1,11 @@
-<ol>
-  <li><a href="#overview">Overview</a></li>
-  <li><a href="#lesson-1">Lesson 1: How networks work (IP addresses, ports, TCP and UDP)</a></li>
-  <li><a href="#lesson-2">Lesson 2: Common network attacks and defences</a></li>
-  <li><a href="#lesson-3">Lesson 3: Scanning your own lab with Nmap</a></li>
-  <li><a href="#quiz">Course quiz</a></li>
-</ol>
-
 <section id="overview">
 <h2>Overview</h2>
-<p>This course covers how networks work, how they get attacked, and how to check your own network for weak spots. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p>This course covers how networks work, how they get attacked, and how to check your own network for weak spots. Each of the three lessons ends with a four-question quiz.</p>
 </section>
 
-<section id="lesson-1">
-<h2>Lesson 1: How networks work (IP addresses, ports, TCP and UDP)</h2>
+<details id="lesson-1" class="lesson">
+<summary><span>Lesson 1</span>How networks work (IP addresses, ports, TCP and UDP)</summary>
+<div class="lesson-content">
 <p>A network is a group of devices that exchange data. Your phone, your laptop, your router and the websites you visit all take part in networks. Data travels in small chunks called packets, and each packet carries the address of its sender and its destination.</p>
 <figure class="course-figure" id="c1-l1">
 <h3>Lesson 1: How data travels, and the TCP handshake</h3>
@@ -99,10 +92,13 @@
 <li>TCP is reliable and uses a handshake. UDP is fast and has no guarantees.</li>
 <li>Fewer open ports means fewer ways in.</li>
 </ul>
-</section>
+{{ quiz('quiz-1', 'Lesson 1 quiz') }}
+</div>
+</details>
 
-<section id="lesson-2">
-<h2>Lesson 2: Common network attacks and defences</h2>
+<details id="lesson-2" class="lesson">
+<summary><span>Lesson 2</span>Common network attacks and defences</summary>
+<div class="lesson-content">
 <p>Network attacks go after one of three things: reading data (confidentiality), changing it (integrity), or making a service unavailable (availability).</p>
 <figure class="course-figure" id="c1-l2">
 <h3>Lesson 2: A man-in-the-middle attack and the HTTPS defence</h3>
@@ -162,10 +158,13 @@
 <li>DoS attacks target availability.</li>
 <li>A firewall with default deny is the base of network defence. An IDS only alerts. An IPS can block.</li>
 </ul>
-</section>
+{{ quiz('quiz-2', 'Lesson 2 quiz') }}
+</div>
+</details>
 
-<section id="lesson-3">
-<h2>Lesson 3: Scanning your own lab with Nmap</h2>
+<details id="lesson-3" class="lesson">
+<summary><span>Lesson 3</span>Scanning your own lab with Nmap</summary>
+<div class="lesson-content">
 <p>Nmap is a free tool that finds devices on a network, the ports they have open, and the services behind those ports. Defenders use it to check their own exposure. Attackers use it as their first step.</p>
 <figure class="course-figure" id="c1-l3">
 <h3>Lesson 3: Reading an Nmap result</h3>
@@ -243,84 +242,6 @@
 <li>Always get permission before you scan anything you do not own.</li>
 <li>Fix what a scan shows: close unused ports, restrict databases, patch software.</li>
 </ul>
-</section>
-
-<section id="quiz">
-<h2>Course quiz</h2>
-<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
-<h3>Lesson 1 questions</h3>
-<p><strong>Q1.</strong> (Level 1) What does an IP address identify?</p>
-<ul>
-<li>A) The colour theme of a website</li>
-<li>B) A device on a network</li>
-<li>C) A user's password</li>
-<li>D) A type of file</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> An IP address is the network address of a device, so packets know where to go.</p></details>
-<p><strong>Q2.</strong> (Level 1) Which port does HTTPS use by default?</p>
-<ul>
-<li>A) 21</li>
-<li>B) 80</li>
-<li>C) 443</li>
-<li>D) 22</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> Port 80 is plain HTTP, 22 is SSH, and 443 is HTTPS.</p></details>
-<p><strong>Q3.</strong> (Level 2) Which protocol uses the SYN, SYN-ACK, ACK handshake?</p>
-<ul>
-<li>A) TCP</li>
-<li>B) UDP</li>
-<li>C) ICMP</li>
-<li>D) DNS</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> TCP sets up a connection with that three-step handshake before it sends data.</p></details>
-<h3>Lesson 2 questions</h3>
-<p><strong>Q4.</strong> (Level 2) What is packet sniffing?</p>
-<ul>
-<li>A) Flooding a server with requests</li>
-<li>B) Blocking ports on a firewall</li>
-<li>C) Encrypting network traffic</li>
-<li>D) Capturing traffic as it passes across a network</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> Sniffing means capturing packets, which exposes anything sent without encryption.</p></details>
-<p><strong>Q5.</strong> (Level 3) What is the difference between an IDS and an IPS?</p>
-<ul>
-<li>A) An IDS blocks traffic and an IPS only alerts</li>
-<li>B) An IDS only raises alerts, while an IPS can also block traffic</li>
-<li>C) They are the same thing</li>
-<li>D) An IDS encrypts traffic and an IPS decrypts it</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> An IDS detects and alerts. An IPS sits in the traffic path and can stop what it detects.</p></details>
-<p><strong>Q6.</strong> (Level 3) You are on cafe Wi-Fi and a bank login page shows a certificate warning. What is the safest action?</p>
-<ul>
-<li>A) Click "continue anyway" because you are in a hurry</li>
-<li>B) Enter a fake password first to test the site</li>
-<li>C) Do not continue. Leave the page and use a trusted connection or a VPN</li>
-<li>D) Turn off the browser warnings</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> A certificate warning on a login page can mean a MITM attack. Do not send credentials until you are on a trusted connection.</p></details>
-<h3>Lesson 3 questions</h3>
-<p><strong>Q7.</strong> (Level 4) In Nmap output, what does the state <code>filtered</code> usually mean?</p>
-<ul>
-<li>A) Something, often a firewall, is blocking the probe, so Nmap cannot tell if the port is open</li>
-<li>B) The port is open and the service is encrypted</li>
-<li>C) The port does not exist</li>
-<li>D) The scan finished successfully</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> A filtered port gives no clear reply, which usually means a firewall is dropping or blocking the probe.</p></details>
-<p><strong>Q8.</strong> (Level 4) You scan your lab server from another machine and see port 3306 (MySQL) open. Only the web app on the same server needs the database. What should you do?</p>
-<ul>
-<li>A) Leave it open, because attackers rarely check that port</li>
-<li>B) Change the web page colours</li>
-<li>C) Restart the router</li>
-<li>D) Restrict MySQL to localhost or block port 3306 with the firewall</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> A database that only local software uses should not accept connections from the network.</p></details>
-<p><strong>Q9.</strong> (Level 5) A friend asks you to scan their neighbour's Wi-Fi router "just for practice". What is the right response?</p>
-<ul>
-<li>A) Do it, since scanning is harmless</li>
-<li>B) Refuse. Only scan systems you own or have written permission to test</li>
-<li>C) Use a VPN so nobody finds out</li>
-<li>D) Do it but only on weekends</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Scanning without permission can be illegal. Practise on your own lab or on targets built for testing.</p></details>
-</section>
+{{ quiz('quiz-3', 'Lesson 3 quiz') }}
+</div>
+</details>

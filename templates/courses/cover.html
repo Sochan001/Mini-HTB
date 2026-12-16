@@ -1,0 +1,23 @@
+{# Replace this decorative cover with a course image when one is available. #}
+<div class="course-cover {{ key }}" aria-hidden="true">
+  <svg class="traces" viewBox="0 0 960 180" fill="none" stroke="currentColor">
+    <defs>
+      <g id="circuit">
+        <path d="M0 23h164l42 42h91l25 25h94M0 90h95l29 29h102l30-30h42l24 24h68l20-20"/>
+        <path d="M0 151h175l16-16h102l49 49M97 0l48 48h35M290 0l44 44h46l31 31h12M373 180l-28-28h-47l-17-17"/>
+        <path d="M0 48h38l16 16h53l23 23h73M401 121l-32 32h-24M202 0l36 36h52"/>
+        <g fill="currentColor">
+          <circle cx="180" cy="48" r="3"/><circle cx="203" cy="87" r="3"/>
+          <circle cx="290" cy="36" r="3"/><circle cx="322" cy="90" r="4"/>
+          <circle cx="369" cy="153" r="3"/><circle cx="226" cy="119" r="4"/>
+        </g>
+      </g>
+    </defs>
+    <use href="#circuit"/>
+    <use href="#circuit" transform="translate(960 180) rotate(180)"/>
+    <circle cx="480" cy="90" r="104" stroke-dasharray="2 6"/>
+    <circle cx="480" cy="90" r="75"/>
+    <path d="M480 26l56 32v64l-56 32-56-32V58Z" fill="var(--panel)" stroke-width="2"/>
+  </svg>
+  {{ icon({'digital-forensics':'search', 'secure-web-development':'code'}.get(slug, paths[key][2])) }}
+</div>

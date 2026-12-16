@@ -1,18 +1,11 @@
-<ol>
-  <li><a href="#overview">Overview</a></li>
-  <li><a href="#lesson-1">Lesson 1: What a SOC does and how alerts flow</a></li>
-  <li><a href="#lesson-2">Lesson 2: Logs and SIEM basics</a></li>
-  <li><a href="#lesson-3">Lesson 3: Incident response steps and MITRE ATT&amp;CK intro</a></li>
-  <li><a href="#quiz">Course quiz</a></li>
-</ol>
-
 <section id="overview">
 <h2>Overview</h2>
-<p>A SOC (security operations centre) watches an organisation's systems for attacks and responds when something looks wrong. This course covers the basics of that job. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p>A SOC (security operations centre) watches an organisation's systems for attacks and responds when something looks wrong. This course covers the basics of that job. Each of the three lessons ends with a four-question quiz.</p>
 </section>
 
-<section id="lesson-1">
-<h2>Lesson 1: What a SOC does and how alerts flow</h2>
+<details id="lesson-1" class="lesson">
+<summary><span>Lesson 1</span>What a SOC does and how alerts flow</summary>
+<div class="lesson-content">
 <p>A SOC is a team, plus the tools and processes it uses, that monitors an organisation's networks, servers, laptops and cloud accounts for security problems. Many SOCs work around the clock, because attacks do not wait for office hours.</p>
 <figure class="course-figure" id="c5-l1">
 <h3>Lesson 1: How an alert flows through a SOC</h3>
@@ -82,10 +75,13 @@
 <li>Tier 1 triages, Tier 2 investigates, and Tier 3 handles the hard cases.</li>
 <li>Many alerts are false positives, so tuning matters.</li>
 </ul>
-</section>
+{{ quiz('quiz-1', 'Lesson 1 quiz') }}
+</div>
+</details>
 
-<section id="lesson-2">
-<h2>Lesson 2: Logs and SIEM basics</h2>
+<details id="lesson-2" class="lesson">
+<summary><span>Lesson 2</span>Logs and SIEM basics</summary>
+<div class="lesson-content">
 <figure class="course-figure" id="c5-l2">
 <h3>Lesson 2: From logs to alerts in a SIEM</h3>
 <div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 224" role="img" aria-label="Logs from servers, firewall, laptops and cloud flow into a SIEM that collects, normalises, searches and correlates them, producing alerts and dashboards.">
@@ -169,10 +165,13 @@
 <li>A correlation rule looks for a pattern of events, not one event.</li>
 <li>Accurate time makes logs from different systems comparable.</li>
 </ul>
-</section>
+{{ quiz('quiz-2', 'Lesson 2 quiz') }}
+</div>
+</details>
 
-<section id="lesson-3">
-<h2>Lesson 3: Incident response steps and MITRE ATT&amp;CK intro</h2>
+<details id="lesson-3" class="lesson">
+<summary><span>Lesson 3</span>Incident response steps and MITRE ATT&amp;CK intro</summary>
+<div class="lesson-content">
 <p>An incident is an event that harms, or threatens, the confidentiality, integrity or availability of a system or its data. Examples are ransomware, a stolen password used to log in, or a leaked database.</p>
 <figure class="course-figure" id="c5-l3">
 <h3>Lesson 3: The incident response cycle and ATT&amp;CK tactics</h3>
@@ -257,84 +256,6 @@
 <li>Contain before you clean up.</li>
 <li>ATT&amp;CK gives analysts a shared vocabulary for attacker behaviour.</li>
 </ul>
-</section>
-
-<section id="quiz">
-<h2>Course quiz</h2>
-<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
-<h3>Lesson 1 questions</h3>
-<p><strong>Q1.</strong> (Level 1) What does a SOC do?</p>
-<ul>
-<li>A) Builds websites for customers</li>
-<li>B) Monitors systems for threats and responds to them</li>
-<li>C) Sells security software</li>
-<li>D) Repairs broken printers</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> A SOC detects, investigates and responds to security events.</p></details>
-<p><strong>Q2.</strong> (Level 1) What is a false positive?</p>
-<ul>
-<li>A) A real attack that went unnoticed</li>
-<li>B) A confirmed breach</li>
-<li>C) An alert about activity that turns out to be harmless</li>
-<li>D) A password that is too short</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> The tool raised an alert, but nothing malicious was happening.</p></details>
-<p><strong>Q3.</strong> (Level 2) An alert shows user sam logging in from two different countries ten minutes apart. What is the best first step?</p>
-<ul>
-<li>A) Check the context, such as VPN use and recent activity, and escalate if it looks suspicious</li>
-<li>B) Close it as a false positive without checking</li>
-<li>C) Delete sam's account immediately</li>
-<li>D) Ignore it, because logins are normal</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> There are harmless explanations, such as a VPN, so you gather context before deciding. If the context does not fit, escalate.</p></details>
-<h3>Lesson 2 questions</h3>
-<p><strong>Q4.</strong> (Level 2) Which tool collects logs from many systems and raises alerts?</p>
-<ul>
-<li>A) A word processor</li>
-<li>B) A printer driver</li>
-<li>C) A spreadsheet</li>
-<li>D) A SIEM</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> A SIEM brings logs together, searches them and runs alert rules.</p></details>
-<p><strong>Q5.</strong> (Level 3) Which of these is a correlation rule?</p>
-<ul>
-<li>A) Delete all logs every night</li>
-<li>B) Five failed logins followed by a successful login from the same address within ten minutes</li>
-<li>C) Block every address in the world</li>
-<li>D) Turn the firewall off at weekends</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> A correlation rule links several events into a pattern. One failed login means little, but the sequence is suspicious.</p></details>
-<p><strong>Q6.</strong> (Level 3) Why does accurate time matter for logs?</p>
-<ul>
-<li>A) It makes the logs smaller</li>
-<li>B) It prevents hacking</li>
-<li>C) Events from different systems can be put in the right order</li>
-<li>D) It speeds up the network</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> If clocks disagree, you cannot tell which event happened first across systems.</p></details>
-<h3>Lesson 3 questions</h3>
-<p><strong>Q7.</strong> (Level 4) In the NIST model, which phase includes isolating an infected laptop?</p>
-<ul>
-<li>A) Containment, eradication and recovery</li>
-<li>B) Preparation</li>
-<li>C) Post-incident activity</li>
-<li>D) Detection only</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> Isolating the machine stops the spread, which is containment.</p></details>
-<p><strong>Q8.</strong> (Level 4) Which MITRE ATT&amp;CK tactic covers password guessing?</p>
-<ul>
-<li>A) Impact</li>
-<li>B) Reconnaissance</li>
-<li>C) Exfiltration</li>
-<li>D) Credential Access</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> Brute force (T1110) is a technique under Credential Access.</p></details>
-<p><strong>Q9.</strong> (Level 5) Malware is found on an employee's laptop. Which order of actions is best?</p>
-<ul>
-<li>A) Reset passwords first, then leave the laptop connected</li>
-<li>B) Isolate the laptop, remove the malware and reset credentials, restore and monitor, then write lessons learned</li>
-<li>C) Wipe the laptop, then ask what the malware was</li>
-<li>D) Tell nobody and keep working</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Contain first so the problem cannot spread, then clean up and recover, then learn from it. Resetting passwords while malware is still active can expose the new ones.</p></details>
-</section>
+{{ quiz('quiz-3', 'Lesson 3 quiz') }}
+</div>
+</details>

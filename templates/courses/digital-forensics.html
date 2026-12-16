@@ -1,19 +1,12 @@
-<ol>
-  <li><a href="#overview">Overview</a></li>
-  <li><a href="#lesson-1">Lesson 1: Forensics basics and chain of custody</a></li>
-  <li><a href="#lesson-2">Lesson 2: File metadata, hidden data and recovery</a></li>
-  <li><a href="#lesson-3">Lesson 3: Reading logs and writing a short report</a></li>
-  <li><a href="#quiz">Course quiz</a></li>
-</ol>
-
 <section id="overview">
 <h2>Overview</h2>
-<p>Digital forensics is the work of finding, protecting and examining digital evidence so that the findings can be trusted. This course covers the basics. It has 3 lessons. The quiz at the end has 3 questions per lesson.</p>
+<p>Digital forensics is the work of finding, protecting and examining digital evidence so that the findings can be trusted. This course covers the basics. Each of the three lessons ends with a four-question quiz.</p>
 <p><strong>Important:</strong> practise only on your own files, your own devices, and sample data you create. Never examine someone else's device or accounts without permission.</p>
 </section>
 
-<section id="lesson-1">
-<h2>Lesson 1: Forensics basics and chain of custody</h2>
+<details id="lesson-1" class="lesson">
+<summary><span>Lesson 1</span>Forensics basics and chain of custody</summary>
+<div class="lesson-content">
 <p>Forensics is used after something has gone wrong: a hacked server, a stolen laptop, an employee leaking data. The goal is to find out what happened and to keep the evidence in a state that others can check.</p>
 <figure class="course-figure" id="c4-l1">
 <h3>Lesson 1: The forensic process, chain of custody and volatility</h3>
@@ -81,10 +74,13 @@
 <li>Matching hashes show a copy is exact.</li>
 <li>Chain of custody records who handled the evidence and when.</li>
 </ul>
-</section>
+{{ quiz('quiz-1', 'Lesson 1 quiz') }}
+</div>
+</details>
 
-<section id="lesson-2">
-<h2>Lesson 2: File metadata, hidden data and recovery</h2>
+<details id="lesson-2" class="lesson">
+<summary><span>Lesson 2</span>File metadata, hidden data and recovery</summary>
+<div class="lesson-content">
 <figure class="course-figure" id="c4-l2">
 <h3>Lesson 2: File signatures</h3>
 <div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 282" role="img" aria-label="A file named holiday.txt starts with the bytes 89 50 4E 47, which means it is really a PNG image. A table lists signatures for JPEG, PNG, PDF and ZIP.">
@@ -162,10 +158,13 @@
 <li>File signatures show the real type of a file, whatever its name says.</li>
 <li>Deleted files often remain on the disk until they are overwritten.</li>
 </ul>
-</section>
+{{ quiz('quiz-2', 'Lesson 2 quiz') }}
+</div>
+</details>
 
-<section id="lesson-3">
-<h2>Lesson 3: Reading logs and writing a short report</h2>
+<details id="lesson-3" class="lesson">
+<summary><span>Lesson 3</span>Reading logs and writing a short report</summary>
+<div class="lesson-content">
 <figure class="course-figure" id="c4-l3">
 <h3>Lesson 3: A log timeline</h3>
 <div class="drawing" tabindex="0" role="region" aria-label="Lesson diagram"><svg class="fig" viewBox="0 0 680 268" role="img" aria-label="A timeline of four log events from one address: three failed logins at 02:14:01, 02:14:03 and 02:14:06, then a successful login at 02:14:09. The pattern fits password guessing but needs more evidence.">
@@ -230,84 +229,6 @@ Dec 10 02:14:09 server sshd[2217]: Accepted password for admin from 203.0.113.50
 <li>Count and sort events to find patterns.</li>
 <li>A report separates facts from conclusions.</li>
 </ul>
-</section>
-
-<section id="quiz">
-<h2>Course quiz</h2>
-<p>9 questions, 3 per lesson. Each question has a difficulty level from 1 (easiest) to 5 (hardest), and the levels rise as the course goes on. The answer and a short explanation follow each question.</p>
-<h3>Lesson 1 questions</h3>
-<p><strong>Q1.</strong> (Level 1) What does the chain of custody record?</p>
-<ul>
-<li>A) The size of the hard drive</li>
-<li>B) The price of the evidence</li>
-<li>C) The software used to browse the web</li>
-<li>D) Who handled the evidence, when, and where it was kept</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> The record lets others trust that the evidence was not changed.</p></details>
-<p><strong>Q2.</strong> (Level 2) Which evidence is the most volatile?</p>
-<ul>
-<li>A) Backup tapes</li>
-<li>B) Memory (RAM)</li>
-<li>C) Printed documents</li>
-<li>D) Archived logs</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> RAM contents vanish when power is lost, so you collect it first.</p></details>
-<p><strong>Q3.</strong> (Level 2) Two SHA-256 hashes match, one from the original drive and one from the forensic image. What does that show?</p>
-<ul>
-<li>A) The copy is exact</li>
-<li>B) The drive is encrypted</li>
-<li>C) The files were deleted</li>
-<li>D) The owner is innocent</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> A matching hash means the data is identical, so the copy is an exact one.</p></details>
-<h3>Lesson 2 questions</h3>
-<p><strong>Q4.</strong> (Level 2) A file starts with the bytes <code>89 50 4E 47</code>. What type of file is it?</p>
-<ul>
-<li>A) PDF</li>
-<li>B) PNG</li>
-<li>C) ZIP</li>
-<li>D) JPEG</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> Those bytes are the PNG signature. The file name and extension do not matter.</p></details>
-<p><strong>Q5.</strong> (Level 3) Why can a deleted file often be recovered?</p>
-<ul>
-<li>A) Deleting never does anything</li>
-<li>B) The file is stored in the cloud</li>
-<li>C) The system only marks its space as free, and the data stays until overwritten</li>
-<li>D) Recovery tools can predict the future</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>C.</strong> Deleting usually removes the directory entry, not the data blocks.</p></details>
-<p><strong>Q6.</strong> (Level 3) What can EXIF data in a photo contain?</p>
-<ul>
-<li>A) The camera model, date and sometimes GPS location</li>
-<li>B) The phone's password</li>
-<li>C) The owner's bank balance</li>
-<li>D) Nothing at all</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> EXIF stores details about how and where a photo was taken.</p></details>
-<h3>Lesson 3 questions</h3>
-<p><strong>Q7.</strong> (Level 4) What does Windows event ID 4625 record?</p>
-<ul>
-<li>A) A new process was created</li>
-<li>B) A successful logon</li>
-<li>C) The system was shut down</li>
-<li>D) A failed logon</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>D.</strong> 4625 records a failed logon. 4624 is a successful one.</p></details>
-<p><strong>Q8.</strong> (Level 4) A log shows three failed logins for <code>admin</code> from one address, then a successful login for <code>admin</code> from the same address a few seconds later. What is the best interpretation?</p>
-<ul>
-<li>A) It fits password guessing that worked, but more evidence is needed to be sure</li>
-<li>B) It proves that data was stolen</li>
-<li>C) It is certainly a normal user, so nothing needs checking</li>
-<li>D) It means the log is corrupt</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>A.</strong> The pattern is suspicious, but a log alone cannot prove intent. A good analyst checks more evidence before concluding.</p></details>
-<p><strong>Q9.</strong> (Level 5) Which sentence belongs in a forensic report?</p>
-<ul>
-<li>A) "A hacker stole all the data."</li>
-<li>B) "The log shows three failed logins followed by one successful login for admin from the same address at 02:14."</li>
-<li>C) "The user forgot their password, so there is no issue."</li>
-<li>D) "The server is definitely compromised."</li>
-</ul>
-<details><summary>Check answer</summary><p><strong>B.</strong> A report states what the evidence shows. It does not claim things the log cannot prove.</p></details>
-</section>
+{{ quiz('quiz-3', 'Lesson 3 quiz') }}
+</div>
+</details>
