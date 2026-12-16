@@ -5,7 +5,7 @@
 <p><a href="{{ url_for('path', key=lab[0]) }}">← {{ paths[lab[0]][0] }}</a></p>
 <article class="panel pad narrow">
   <h1>{{ lab[1] }}</h1>
-  <p class="meta">{{ lab[2] }} · {{ lab[3] }} points{% if key in solved %} · Solved{% endif %}</p>
+  <p class="meta">{{ lab[2] }} · {{ lab[3] }} points</p>
   <p>{{ lab[4] }}</p>
 
   <h2>Sample</h2>
@@ -13,5 +13,19 @@
 
   <h2>Question</h2>
   <p>{{ lab[6] }}</p>
+  {% if key in solved %}
+    <div class="between">
+      <strong class="done">{{ icon('check') }} Solved</strong>
+      <a class="btn" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+    </div>
+  {% else %}
+    <form method="post" action="{{ url_for('challenge', key=key) }}">
+      {{ token() }}
+      <label>Your answer
+        <input name="answer" required maxlength="120" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit">Submit answer</button>
+    </form>
+  {% endif %}
 </article>
 {% endblock %}
