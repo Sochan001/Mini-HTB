@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<a href="{{ url_for('profile') }}">← Profile</a><h1>Settings</h1>
+{% set security = request.args.get('section') == 'security' %}
+<nav class="tabs" aria-label="Settings sections">
+  <a href="{{ url_for('settings') }}" {% if not security %}aria-current="page"{% endif %}>User settings</a>
+  <a href="{{ url_for('settings', section='security') }}" {% if security %}aria-current="page"{% endif %}>Security settings</a>
+</nav>
+<div class="narrow">
+{% if not security %}
+<form class="panel pad" method="post">{{ token() }}<h2 id="basic">Basic information</h2>
+<div class="identity"><span class="avatar large">{{ user.name[0]|upper }}</span><span>@{{ session.uid }}</span></div>
+<label>Display name<input name="name" value="{{ user.name }}" required maxlength="32"></label>
+<label>Bio<textarea name="bio" rows="4" maxlength="240">{{ user.bio }}</textarea></label>
+<button>Save changes</button></form>
+{% else %}
+<form class="panel pad" method="post">{{ token() }}<h2 id="security">Security settings</h2>
+{% if session.uid == 'demo' %}<p>The shared demo password is fixed. Sign out and register a temporary account to try this form.</p>
+{% else %}
+<label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+<label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+<label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" minlength="8" required></label>
+<button>Update password</button>{% endif %}</form>
+{% endif %}
+</div>
+{% endblock %}
