@@ -31,7 +31,10 @@
     <section class="panel pad path-card {{ key }}">
       <h3><span class="symbol">{{ icon(path[2]) }}</span>{{ path[0] }}</h3>
       <p>{{ path[1] }}</p>
-      <small>{{ groups[key]|length }} challenges · {{ 'Enrolled' if key in user.enrolled else 'Not enrolled' }}</small>
+      <small>
+        {% if groups[key] %}{{ groups[key]|length }} challenges · {% endif %}
+        {{ 'Enrolled' if key in user.enrolled else 'Not enrolled' }}
+      </small>
       <a class="secondary" href="{{ url_for('path', key=key) }}">View {{ path[0] }}</a>
     </section>
   {% endfor %}

@@ -31,7 +31,6 @@
     </form>
   </div>
   <p>{{ paths[key][1] }}</p>
-  {{ completion(key) }}
 </section>
 
 <section class="callout_between">
@@ -39,9 +38,12 @@
   {{ course_links(key) }}
 </section>
 
-{% if groups[key] %}
+<section class="{{ key }}">
   <h2 class="heading">Practice challenges</h2>
-  {{ rows(groups[key]) }}
-{% endif %}
+  {{ completion(key) }}
+  {% if groups[key] %}
+    {{ rows(groups[key]) }}
+  {% endif %}
+</section>
 {% endif %}
 {% endblock %}

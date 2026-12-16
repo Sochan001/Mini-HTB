@@ -6,6 +6,9 @@
 <h1>Welcome, {{ user.name }}</h1>
 <div class="cards stats heading">
   <div class="panel pad"><small>Total points</small><strong>{{ points }}</strong></div>
+  {% if labs %}
+    <div class="panel pad"><small>Challenges solved</small><strong>{{ solved|length }} of {{ labs|length }}</strong></div>
+  {% endif %}
   <div class="panel pad"><small>Enrolled paths</small><strong>{{ user.enrolled|length }}</strong></div>
 </div>
 
@@ -13,9 +16,12 @@
   <h2 class="heading">Courses</h2>
   <div class="cards">
     {% for path_key in courses %}
-      <section class="panel pad">
-        <h3>{{ paths[path_key][0] }}</h3>
+      <section class="panel pad {{ path_key }}">
+        <h3><a href="{{ url_for('path', key=path_key) }}">{{ paths[path_key][0] }}</a></h3>
         {{ course_links(path_key) }}
+        {% if path_key in user.enrolled and groups[path_key] %}
+          {{ completion(path_key) }}
+        {% endif %}
       </section>
     {% endfor %}
   </div>
@@ -23,6 +29,10 @@
 
 <section class="callout_between">
   <h2>Challenges</h2>
-  <a class="btn" href="{{ url_for('challenges') }}">Browse challenges</a>
+  {% if labs %}
+    <a class="btn" href="{{ url_for('challenges') }}">Browse challenges</a>
+  {% else %}
+    <p>Challenges coming soon</p>
+  {% endif %}
 </section>
 {% endblock %}

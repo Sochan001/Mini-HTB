@@ -24,15 +24,18 @@
 {% macro brand() -%}
 <a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='portzero.png') }}" alt="PortZero"></a>
 {%- endmacro %}
-{% macro completion(k) -%}
-{% set total = groups[k]|length %}
-{% if total %}
-{% set count = total - pending[k]|length %}
-<div class="between meta"><span>{{ (100 * count / total)|round|int }}% complete</span><span>{{ count }} of {{ total }} solved</span></div>
-<progress value="{{ count }}" max="{{ total }}" aria-label="{{ paths[k][0] }} progress"></progress>
-{% else %}
-<p>No challenges yet.</p>
-{% endif %}
+{% macro completion(path_key) -%}
+  {% set total = groups[path_key]|length %}
+  {% if total %}
+    {% set count = total - pending[path_key]|length %}
+    <div class="between meta">
+      <span>{{ count }} of {{ total }} challenges solved</span>
+      <span>{{ (100 * count / total)|round|int }}%</span>
+    </div>
+    <progress value="{{ count }}" max="{{ total }}" aria-label="{{ paths[path_key][0] }} challenge progress"></progress>
+  {% else %}
+    <p>Challenges coming soon</p>
+  {% endif %}
 {%- endmacro %}
 <!doctype html>
 <html lang="en">
