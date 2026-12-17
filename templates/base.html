@@ -4,6 +4,8 @@
 {% elif name == 'globe' %}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
 {% elif name == 'shield' %}<path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5Z M8 12l3 3 5-6"/>
 {% elif name == 'network' %}<path d="M9 3h6v6H9zM3 16h6v5H3zM15 16h6v5h-6zM12 9v4M6 16v-3h12v3"/>
+{% elif name == 'search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 9h6m-6 3h4"/>
+{% elif name == 'code' %}<path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/>
 {% elif name == 'flag' %}<path d="M5 21V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/>
 {% elif name == 'check' %}<path d="m4 12 5 5L20 6"/>
 {% else %}<path d="M4 12h16m-6-6 6 6-6 6"/>
@@ -53,7 +55,7 @@
 {{ brand() }}
 <nav aria-label="Main navigation">
 {% for endpoint, label in [('dashboard','Dashboard'),('catalog','Choose path'),('challenges','Challenges')] %}
-<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint, request.endpoint) in [('catalog','path'),('challenges','challenge')] %}aria-current="page"{% endif %}>{{ label }}</a>
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'challenges' and request.endpoint == 'challenge') %}aria-current="page"{% endif %}>{{ label }}</a>
 {% endfor %}
 </nav>
 <a class="account" href="{{ url_for('profile') }}"><span class="avatar">{{ user.name[0]|upper }}</span>Profile</a>

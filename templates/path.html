@@ -5,16 +5,28 @@
 {% block title %}{{ course_title or paths[key][0] }}{% endblock %}
 
 {% block styles %}
-  {% if course_title %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endif %}
+  {% if course_title %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  {% endif %}
 {% endblock %}
 
 {% block content %}
 {% if course_title %}
-  <p><a href="{{ url_for('path', key=key) }}">← {{ paths[key][0] }}</a></p>
+  {% set quizzes = get_quizzes(slug) %}
+  {% from 'courses/quiz.html' import quiz with context %}
   <article class="course-reading">
+    <p><a href="{{ url_for('path', key=key) }}">← {{ paths[key][0] }}</a></p>
+    {% include 'courses/cover.html' %}
     <h1>{{ course_title }}</h1>
+    <nav class="course-links" aria-label="Course sections">
+      <a href="#overview">Overview</a>
+      {% for n in range(1, 4) %}<a href="#lesson-{{ n }}">Lesson {{ n }}</a>{% endfor %}
+      <a href="#quiz">Course quiz</a>
+    </nav>
     {% include 'courses/figure-markers.html' %}
     {% include 'courses/' ~ slug ~ '.html' %}
+    {{ quiz('quiz', 'Course quiz') }}
   </article>
 {% else %}
 <p><a href="{{ url_for('catalog') }}">← All learning paths</a></p>
